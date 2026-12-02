@@ -20,7 +20,7 @@ The script can be run from any directory, since it changes to its own directory 
 
    Each script runs `tohtml` and takes two things from Vim's output:
    - `vim.css`: the sorted `.class { ... }` rules from Vim's `<style>` block.
-   - `pre.html`: the `<pre>` block, with Vim's `id` attribute and line-number spans removed. The `#!/bin/bash` line is dropped from the one-liners.
+   - `pre.html`: the `<pre>` block, with Vim's `id` attribute and line-number spans removed. The shebang (`#!`) line is dropped from the one-liners.
 
    Then it deletes the intermediate `.html` file.
 
