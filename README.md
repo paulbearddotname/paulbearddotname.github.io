@@ -11,7 +11,6 @@ https://paulbeard.name
 
 - Zola 0.23 or later: `brew install zola`
 - `make`
-- Optionally, `shellcheck`, for `make lint`
 
 ## Build
 
@@ -47,11 +46,3 @@ It warns that each project page is an orphan, which is expected: the pages have 
 2. Optionally, add a source file next to it, or screenshots under `static/projects/<name>/screenshots/`, and name them in the front matter.
 3. Add `<name>` to `projects` in `config.toml`, where it should appear on the page.
 4. Run `make`, and commit the change with the regenerated `docs/`.
-
-## Lint
-
-```bash
-make lint
-```
-
-`lint` runs `shellcheck` on every file in the repository that starts with `#!`, skipping hidden files and directories.
