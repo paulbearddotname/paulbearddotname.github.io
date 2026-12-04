@@ -1,0 +1,18 @@
+base_url = "https://paulbeard.name"
+title = "Paul's website"
+output_dir = "docs"
+generate_sitemap = false
+generate_robots_txt = false
+# The pages are HTML fragments, so don't treat them as Tera templates.
+skip_content_templating = ["**"]
+
+[markdown.highlighting]
+theme = "vim"
+style = "inline"
+extra_themes = ["highlighting/vim.json"]
+
+[extra]
+email = "web@paulbeard.name"
+github = "paulbearddotname"
+# The sections of the page, in order: each is content/projects/<name>/index.md.
+projects = ["signature", "dzadsb", "dzwinds", "bashoneliners", "gpmlcli", "lnbackup", "basicgames"]

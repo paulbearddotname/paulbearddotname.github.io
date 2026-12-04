@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>{{ config.title }}</title>
+        <style>
+            body { font-family: sans-serif; -webkit-font-smoothing: antialiased; }
+            h1 { font-size: 2.5rem; line-height: 1.25; margin-block: 0; }
+            h2 { font-size: 1.75rem; line-height: 1.25; margin-block: 0; }
+            a { text-decoration: inherit; color: inherit; }
+            pre { white-space: pre-wrap; font-family: monospace; color: #000000; background-color: #ffffff; }
+        </style>
+    </head>
+    <body>
+        <div style="display: flex; flex-wrap: wrap;">
+            <h1 style="flex: auto; white-space: nowrap;">{{ config.title }}</h1>
+
+            <table style="flex: none;">
+                <tbody>
+                    <tr>
+                        <td><a href="mailto:{{ config.extra.email }}">Email</a></td>
+                        <td style="text-align: right;"><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://github.com/{{ config.extra.github }}" target="_blank">GitHub</a></td>
+                        <td style="text-align: right;"><a href="https://github.com/{{ config.extra.github }}" target="_blank">github.com/{{ config.extra.github }}</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+{% for name in config.extra.projects %}
+{%- set project = get_page(path="projects/" ~ name ~ "/index.md") %}
+
+{{ project.content | safe }}
+{%- if project.extra.source %}
+{#- Highlight the source file next to the page, leaving out its first skip_lines lines. #}
+{%- set lines = load_data(path="content/" ~ project.colocated_path ~ project.extra.source, format="plain") | split(pat="
+") %}
+{%- set code = lines[project.extra.skip_lines | default(value=0):] | join(sep="
+") %}
+{%- set fence = "```" ~ project.extra.language ~ "
+" ~ code ~ "```" %}
+{{ fence | markdown | safe }}
+{%- endif %}
+{%- if project.extra.screenshots %}
+
+        <p>
+{%- for screenshot in project.extra.screenshots %}
+            <img src="projects/{{ name }}/screenshots/{{ screenshot }}" alt="{{ screenshot }}"/>
+{%- endfor %}
+        </p>
+{%- endif %}
+{%- endfor %}
+    </body>
+</html>

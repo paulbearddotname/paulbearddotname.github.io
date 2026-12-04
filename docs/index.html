@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Paul&#39;s website</title>
+        <style>
+            body { font-family: sans-serif; -webkit-font-smoothing: antialiased; }
+            h1 { font-size: 2.5rem; line-height: 1.25; margin-block: 0; }
+            h2 { font-size: 1.75rem; line-height: 1.25; margin-block: 0; }
+            a { text-decoration: inherit; color: inherit; }
+            pre { white-space: pre-wrap; font-family: monospace; color: #000000; background-color: #ffffff; }
+        </style>
+    </head>
+    <body>
+        <div style="display: flex; flex-wrap: wrap;">
+            <h1 style="flex: auto; white-space: nowrap;">Paul&#39;s website</h1>
+
+            <table style="flex: none;">
+                <tbody>
+                    <tr>
+                        <td><a href="mailto:web@paulbeard.name">Email</a></td>
+                        <td style="text-align: right;"><a href="mailto:web@paulbeard.name">web@paulbeard.name</a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://github.com/paulbearddotname" target="_blank">GitHub</a></td>
+                        <td style="text-align: right;"><a href="https://github.com/paulbearddotname" target="_blank">github.com/paulbearddotname</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+<!--
+int main(){float x=0;while(putchar((long)((x<4)?(((6.6667*x-34.5)
+*x+50.8333)*x+++82):(((-7.5*x+97)*x-398.5)*x+++619)))-10);}
+
+interpolating polynomial {0,80},{1,97},{2,117},{3,108},{4,32} = x (x ((-x/4-23/6) x+59/4)+19/3)+80
+interpolating polynomial {5,66},{6,101},{7,97},{8,114},{9,100},{10,10} = x (x (x (((119 x)/120-315/8) x+14695/24)-37345/8)+1048453/60)-25628
+
+int(main)(){int(x)=0;while(putchar((int)(x<5?(((-0.25*x-3.83)*x+14.7)*x+6.3)*x+++80.9:((((0.99167*x-39.375)*x+612.292)*x-4668.13)*x+17474.2)*x++-25627.1))-10);}
+-->
+
+<pre class="giallo" style="color: #000000; background-color: #FFFFFF;" ><code data-lang="c"><span class="giallo-l"><span style="color: #C000C0;">#include</span><span style="color: #C00000;"> &lt;stdio.h&gt;</span></span>
+<span class="giallo-l"><span style="color: #008000;">int</span><span>(main)(){</span><span style="color: #008000;">int</span><span>(x)=</span><span style="color: #C00000;">0</span><span>;</span><span style="color: #AF5F00;">while</span><span>(putchar((</span><span style="color: #008000;">int</span><span>)(x&lt;</span><span style="color: #C00000;">5</span><span>?(((-</span><span style="color: #C00000;">0.25</span><span>*x-</span><span style="color: #C00000;">3.83</span><span>)*x+</span><span style="color: #C00000;">14.7</span><span>)*x+</span><span style="color: #C00000;">6.3</span><span>)*x++</span></span>
+<span class="giallo-l"><span>+</span><span style="color: #C00000;">80.9</span><span>:((((</span><span style="color: #C00000;">0.99167</span><span>*x-</span><span style="color: #C00000;">39.375</span><span>)*x+</span><span style="color: #C00000;">612.292</span><span>)*x-</span><span style="color: #C00000;">4668.13</span><span>)*x+</span><span style="color: #C00000;">17474.2</span><span>)*x++-</span><span style="color: #C00000;">25627.1</span><span>))-</span><span style="color: #C00000;">10</span><span>);}</span></span></code></pre>
+
+<h2><a id="dzadsb" href="#dzadsb">DZ ADS-B</a></h2>
+<p>
+    Skydive drop plane ADS-B tracking of altitude, vertical rate, track direction, position, distance, offset, and ground speed.
+</p>
+<p>
+    <a href="https://dzadsb.paulbeard.cloud" target="_blank">Website dzadsb.paulbeard.cloud</a>
+</p>
+
+
+        <p>
+            <img src="projects/dzadsb/screenshots/nzone.png" alt="nzone.png"/>
+        </p>
+
+<h2><a id="dzwinds" href="#dzwinds">DZ Winds</a></h2>
+<p>
+    Skydive drop zone hourly forecasts of wind speed, wind gusts, wind direction, cloud cover, and temperature.
+</p>
+<p>
+    <a href="https://dzwinds.paulbeard.cloud" target="_blank">Website dzwinds.paulbeard.cloud</a>
+</p>
+
+
+        <p>
+            <img src="projects/dzwinds/screenshots/nzone.png" alt="nzone.png"/>
+        </p>
+
+<h2><a id="bashoneliners" href="#bashoneliners">Bash oneliners.</a></h2>
+
+<pre class="giallo" style="color: #000000; background-color: #FFFFFF;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #0000C0;"># Find large files and directories:</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #AF5F00;">du</span><span style="color: #C000C0;"> -amx</span><span style="color: #C00000;"> /</span><span>|</span><span style="color: #AF5F00;">sort</span><span style="color: #C000C0;"> -t</span><span style="color: #AF5F00;">$&#39;</span><span style="color: #C000C0;">\t</span><span style="color: #AF5F00;">&#39;</span><span style="color: #C000C0;"> -k1nr,1</span><span>|</span><span style="color: #AF5F00;">head</span><span style="color: #C000C0;"> -100</span><span>|</span><span style="color: #AF5F00;">sort</span><span style="color: #C000C0;"> -t</span><span style="color: #AF5F00;">$&#39;</span><span style="color: #C000C0;">\t</span><span style="color: #AF5F00;">&#39;</span><span style="color: #C000C0;"> -k2,2</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #0000C0;"># Convert TSV files to CSV:</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #AF5F00;">sed &#39;</span><span style="color: #C00000;">s/&quot;/&quot;&quot;/g;s/</span><span style="color: #AF5F00;">&#39;$&#39;</span><span style="color: #C000C0;">\t</span><span style="color: #AF5F00;">&#39;&#39;</span><span style="color: #C00000;">/&quot;,&quot;/g;s/^/&quot;/;s/$/&quot;/</span><span style="color: #AF5F00;">&#39;</span></span></code></pre>
+
+<h2><a id="gpmlcli" href="#gpmlcli">GoPro Media Library CLI.</a></h2>
+<p>gpmlcli is a tool for uploading, and downloading GoPro videos to, and from the GoPro Media Library.</p>
+<p>Videos are matched by name, so a video that is already in the library is not uploaded again, and a video that is already in the directory is not downloaded again.
+Downloaded videos are given the modification time of when they were captured.</p>
+<pre>
+$ gpmlcli -h
+gpmlcli version 1.4.0
+Copyright (c) 2026 Paul Beard.
+Website: paulbeard.name
+
+gpmlcli is a tool for uploading, and downloading GoPro videos to, and from the GoPro Media Library.
+
+Usage: gpmlcli [-h] COMMAND
+
+Commands:
+ login EMAIL PASSWORD
+ logout
+ list [-t] [-c]
+ find [-c] SRC...
+ rename FROM TO
+ delete NAME...
+ upload   [-v] [-P PARALLEL] SRC...
+ download [-v] [-P PARALLEL] [-C CHANGE_DIRECTORY] [NAME...]
+
+Options:
+ -h                   show this help
+ -t                   sort by captured at timestamp
+ -c                   align the output in columns
+ -v                   report videos that already exist
+ -P PARALLEL          number of transfers at once
+ -C CHANGE_DIRECTORY  download into this directory
+ EMAIL                account email address
+ PASSWORD             account password
+ SRC                  file or directory to upload or find
+ FROM                 current video name
+ TO                   new video name
+ NAME                 video name
+
+Examples:
+  Upload all missing videos from the Downloads directory, four at a time
+    gpmlcli   upload -P 4    ~/Downloads
+  Upload a particular video, and show the progress meter
+    gpmlcli   upload         GH011234.MP4
+  Download all missing videos to the Downloads directory, four at a time
+    gpmlcli download -P 4 -C ~/Downloads
+  Download a particular video to the current directory
+    gpmlcli download         GH011234.MP4
+</pre>
+<p>
+    <a href="https://github.com/paulbearddotname/gpmlcli" target="_blank">GitHub Repository github.com/paulbearddotname/gpmlcli</a>
+</p>
+
+
+<h2><a id="lnbackup" href="#lnbackup">lnbackup.</a></h2>
+<p>lnbackup is a backup program capable of creating backup directories that mirror the source without duplicating unmodified files.</p>
+<p>Each run results in a new backup directory named with the date and time the backup started.
+Each backup directory is a complete mirror of the source.
+Unmodified backup files are hard linked.
+New backup files are created as copy-on-write duplicates of source files if possible.
+Files are also indexed by hash to identify moved, renamed, and duplicate files.
+Unless -q is given, older backups are pruned: after a day, one is kept for each day, and after a month, one for each week.</p>
+<pre>
+$ lnbackup -h
+lnbackup version 1.5.2
+Copyright (c) 2026 Paul Beard.
+Website: paulbeard.name
+
+lnbackup is a backup program capable of creating backup directories that mirror the source without duplicating unmodified files.
+
+Usage: lnbackup [-h] [-q] [-e EXCLUDE_FROM] SRC_FROM DEST
+       lnbackup [-h] -p DEST
+
+Options:
+ -h              show this help
+ -p              only prune   the destination directory
+ -q              skip pruning the destination directory
+ -e EXCLUDE_FROM read exclude list from file
+ SRC_FROM        read source  list from file
+ DEST            destination directory
+</pre>
+<p>
+    <a href="https://github.com/paulbearddotname/lnbackup" target="_blank">GitHub Repository github.com/paulbearddotname/lnbackup</a>
+</p>
+
+
+<h2><a id="basicgames" href="#basicgames">Basic Minesweeper and Snake games for Casio fx-9750G PLUS calculators.</a></h2>
+<p>
+    <a href="https://github.com/paulbearddotname/basicgames" target="_blank">GitHub Repository github.com/paulbearddotname/basicgames</a>
+</p>
+
+
+        <p>
+            <img src="projects/basicgames/screenshots/mines1.gif" alt="mines1.gif"/>
+            <img src="projects/basicgames/screenshots/mines10.gif" alt="mines10.gif"/>
+            <img src="projects/basicgames/screenshots/mines7.gif" alt="mines7.gif"/>
+            <img src="projects/basicgames/screenshots/snake3.gif" alt="snake3.gif"/>
+        </p>
+    </body>
+</html>

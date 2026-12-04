@@ -1,0 +1,40 @@
+{
+    "name": "vim",
+    "type": "light",
+    "colors": {
+        "editor.foreground": "#000000",
+        "editor.background": "#ffffff"
+    },
+    "tokenColors": [
+        {
+            "name": "Comment",
+            "scope": ["comment", "punctuation.definition.comment"],
+            "settings": { "foreground": "#0000c0" }
+        },
+        {
+            "name": "Constant",
+            "scope": ["string", "constant.numeric", "constant.language"],
+            "settings": { "foreground": "#c00000" }
+        },
+        {
+            "name": "Special",
+            "scope": ["constant.character.escape", "constant.other.option"],
+            "settings": { "foreground": "#c000c0" }
+        },
+        {
+            "name": "PreProc",
+            "scope": ["meta.preprocessor", "keyword.control.directive", "punctuation.definition.directive"],
+            "settings": { "foreground": "#c000c0" }
+        },
+        {
+            "name": "Statement",
+            "scope": ["keyword.control", "entity.name.command", "source.shell punctuation.definition.string"],
+            "settings": { "foreground": "#af5f00" }
+        },
+        {
+            "name": "Type",
+            "scope": ["storage.type"],
+            "settings": { "foreground": "#008000" }
+        }
+    ]
+}
