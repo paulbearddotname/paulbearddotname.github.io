@@ -33,7 +33,7 @@ It warns that each project page is an orphan, which is expected: the pages have 
 ## Files
 
 - `config.toml`: the site's title and author, its description for search engines and link previews, the email and GitHub account, and `sections`, the sections of the page, in order. Each section lists its projects. A section with a `title` gets a heading, and its projects are listed in the contents, which come before the first such section.
-- `templates/base.html`: what every page shares: the `<head>`, the styles, with a dark mode and print styles, the header and the footer.
+- `templates/base.html`: what every page shares: the `<head>`, the header and the footer.
 - `templates/index.html`: the home page. Inside `<main>`, it adds the introduction, then a `<section>` for each section, with an `<article>` for each project, holding the project's title as a heading, the project's HTML with its code highlighted, then its screenshots, if any, in a `<figure>`, with their sizes read from the image files.
 - `templates/404.html`: the page GitHub Pages shows for an address that doesn't exist. GitHub Pages shows it at that address, so its `<base href="/">` makes it load its files from the site root. Opened as a file, it shows unstyled.
 - `content/_index.md`: the introduction at the top of the home page, as HTML.
@@ -42,7 +42,7 @@ It warns that each project page is an orphan, which is expected: the pages have 
   - `screenshots`, the images in `static/projects/<name>/screenshots/`, each as `{ file = "<file name>", alt = "<description>" }`. The description is read out by screen readers in place of the image, so say what the image shows.
   - `screenshot_scale`, how many times bigger to show the screenshots, with sharp pixels, for small images such as a calculator's.
 - `highlighting/vim.json` and `highlighting/vim-dark.json`: the highlighting themes, with the colours of Vim's default light and dark colour schemes, and the background of the code blocks. Zola turns them into `docs/giallo-light.css` and `docs/giallo-dark.css`, and the pages use the dark one in dark mode.
-- `static/`: files copied into `docs/` as they are: `CNAME`, `.nojekyll`, which stops GitHub Pages running Jekyll, `favicon.svg`, and the screenshots.
+- `static/`: files copied into `docs/` as they are: `CNAME`, `.nojekyll`, which stops GitHub Pages running Jekyll, `favicon.svg`, `style.css`, the styles of every page, with a dark mode and print styles, and the screenshots.
 
 ## Adding a project
 
