@@ -116,9 +116,13 @@
         <main>
 {%- for name in config.extra.projects %}
 {%- set project = get_page(path="projects/" ~ name ~ "/index.md") %}
-
-        <article>
-{{ project.content | safe }}
+{%- if not loop.first %}
+{% endif %}
+            <article>
+{#- The project's HTML as written, after its front matter, keeping its blank lines. #}
+{%- set html = load_data(path="content/" ~ project.relative_path, format="plain") | split(pat="+++
+") | last | trim %}
+{{ html | safe }}
 {%- if project.extra.source %}
 {#- Highlight the source file next to the page, leaving out its first skip_lines lines. #}
 {%- set lines = load_data(path="content/" ~ project.colocated_path ~ project.extra.source, format="plain") | split(pat="
@@ -127,17 +131,18 @@
 ") %}
 {%- set fence = "```" ~ project.extra.language ~ "
 " ~ code ~ "```" %}
-{{ fence | markdown | safe }}
+
+{{ fence | markdown | trim | safe }}
 {%- endif %}
 {%- if project.extra.screenshots %}
 
-        <figure>
+                <figure>
 {%- for screenshot in project.extra.screenshots %}
-            <img src="projects/{{ name }}/screenshots/{{ screenshot.file }}" alt="{{ screenshot.alt }}"/>
+                    <img src="projects/{{ name }}/screenshots/{{ screenshot.file }}" alt="{{ screenshot.alt }}"/>
 {%- endfor %}
-        </figure>
+                </figure>
 {%- endif %}
-        </article>
+            </article>
 {%- endfor %}
         </main>
     </body>

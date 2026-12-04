@@ -114,8 +114,7 @@
         </header>
 
         <main>
-
-        <article>
+            <article>
 <!--
 int main(){float x=0;while(putchar((long)((x<4)?(((6.6667*x-34.5)
 *x+50.8333)*x+++82):(((-7.5*x+97)*x-398.5)*x+++619)))-10);}
@@ -129,39 +128,41 @@ int(main)(){int(x)=0;while(putchar((int)(x<5?(((-0.25*x-3.83)*x+14.7)*x+6.3)*x++
 <pre class="giallo z-code" ><code data-lang="c"><span class="giallo-l"><span class="z-5">#include</span><span class="z-4"> &lt;stdio.h&gt;</span></span>
 <span class="giallo-l"><span class="z-2">int</span><span>(main)(){</span><span class="z-2">int</span><span>(x)=</span><span class="z-4">0</span><span>;</span><span class="z-3">while</span><span>(putchar((</span><span class="z-2">int</span><span>)(x&lt;</span><span class="z-4">5</span><span>?(((-</span><span class="z-4">0.25</span><span>*x-</span><span class="z-4">3.83</span><span>)*x+</span><span class="z-4">14.7</span><span>)*x+</span><span class="z-4">6.3</span><span>)*x++</span></span>
 <span class="giallo-l"><span>+</span><span class="z-4">80.9</span><span>:((((</span><span class="z-4">0.99167</span><span>*x-</span><span class="z-4">39.375</span><span>)*x+</span><span class="z-4">612.292</span><span>)*x-</span><span class="z-4">4668.13</span><span>)*x+</span><span class="z-4">17474.2</span><span>)*x++-</span><span class="z-4">25627.1</span><span>))-</span><span class="z-4">10</span><span>);}</span></span></code></pre>
-        </article>
+            </article>
 
-        <article>
+            <article>
 <h2><a id="dzadsb" href="#dzadsb">DZ ADS-B</a></h2>
+
 <p>
     Skydive drop plane ADS-B tracking of altitude, vertical rate, track direction, position, distance, offset, and ground speed.
 </p>
+
 <p>
     <a href="https://dzadsb.paulbeard.cloud" target="_blank">Website dzadsb.paulbeard.cloud</a>
 </p>
 
+                <figure>
+                    <img src="projects/dzadsb/screenshots/nzone.png" alt="DZ ADS-B on a phone, tracking a Cessna 208 over the NZONE drop zone at 15,000 feet above ground, climbing at 2,611 feet per minute."/>
+                </figure>
+            </article>
 
-        <figure>
-            <img src="projects/dzadsb/screenshots/nzone.png" alt="DZ ADS-B on a phone, tracking a Cessna 208 over the NZONE drop zone at 15,000 feet above ground, climbing at 2,611 feet per minute."/>
-        </figure>
-        </article>
-
-        <article>
+            <article>
 <h2><a id="dzwinds" href="#dzwinds">DZ Winds</a></h2>
+
 <p>
     Skydive drop zone hourly forecasts of wind speed, wind gusts, wind direction, cloud cover, and temperature.
 </p>
+
 <p>
     <a href="https://dzwinds.paulbeard.cloud" target="_blank">Website dzwinds.paulbeard.cloud</a>
 </p>
 
+                <figure>
+                    <img src="projects/dzwinds/screenshots/nzone.png" alt="DZ Winds forecast for the NZONE drop zone, with a time slider and a table of wind speed, gusts and direction by altitude, cloud cover and temperature."/>
+                </figure>
+            </article>
 
-        <figure>
-            <img src="projects/dzwinds/screenshots/nzone.png" alt="DZ Winds forecast for the NZONE drop zone, with a time slider and a table of wind speed, gusts and direction by altitude, cloud cover and temperature."/>
-        </figure>
-        </article>
-
-        <article>
+            <article>
 <h2><a id="bashoneliners" href="#bashoneliners">Bash oneliners.</a></h2>
 
 <pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-1"># Find large files and directories:</span></span>
@@ -171,13 +172,16 @@ int(main)(){int(x)=0;while(putchar((int)(x<5?(((-0.25*x-3.83)*x+14.7)*x+6.3)*x++
 <span class="giallo-l"><span class="z-1"># Convert TSV files to CSV:</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-3">sed &#39;</span><span class="z-4">s/&quot;/&quot;&quot;/g;s/</span><span class="z-3">&#39;$&#39;</span><span class="z-5">\t</span><span class="z-3">&#39;&#39;</span><span class="z-4">/&quot;,&quot;/g;s/^/&quot;/;s/$/&quot;/</span><span class="z-3">&#39;</span></span></code></pre>
-        </article>
+            </article>
 
-        <article>
+            <article>
 <h2><a id="gpmlcli" href="#gpmlcli">GoPro Media Library CLI.</a></h2>
+
 <p>gpmlcli is a tool for uploading, and downloading GoPro videos to, and from the GoPro Media Library.</p>
+
 <p>Videos are matched by name, so a video that is already in the library is not uploaded again, and a video that is already in the directory is not downloaded again.
 Downloaded videos are given the modification time of when they were captured.</p>
+
 <pre><samp><span class="prompt">$</span> <kbd>gpmlcli -h</kbd>
 gpmlcli version 1.4.0
 Copyright (c) 2026 Paul Beard.
@@ -221,21 +225,24 @@ Examples:
   Download a particular video to the current directory
     gpmlcli download         GH011234.MP4
 </samp></pre>
+
 <p>
     <a href="https://github.com/paulbearddotname/gpmlcli" target="_blank">GitHub Repository github.com/paulbearddotname/gpmlcli</a>
 </p>
+            </article>
 
-        </article>
-
-        <article>
+            <article>
 <h2><a id="lnbackup" href="#lnbackup">lnbackup.</a></h2>
+
 <p>lnbackup is a backup program capable of creating backup directories that mirror the source without duplicating unmodified files.</p>
+
 <p>Each run results in a new backup directory named with the date and time the backup started.
 Each backup directory is a complete mirror of the source.
 Unmodified backup files are hard linked.
 New backup files are created as copy-on-write duplicates of source files if possible.
 Files are also indexed by hash to identify moved, renamed, and duplicate files.
 Unless -q is given, older backups are pruned: after a day, one is kept for each day, and after a month, one for each week.</p>
+
 <pre><samp><span class="prompt">$</span> <kbd>lnbackup -h</kbd>
 lnbackup version 1.5.2
 Copyright (c) 2026 Paul Beard.
@@ -254,26 +261,26 @@ Options:
  SRC_FROM        read source  list from file
  DEST            destination directory
 </samp></pre>
+
 <p>
     <a href="https://github.com/paulbearddotname/lnbackup" target="_blank">GitHub Repository github.com/paulbearddotname/lnbackup</a>
 </p>
+            </article>
 
-        </article>
-
-        <article>
+            <article>
 <h2><a id="basicgames" href="#basicgames">Basic Minesweeper and Snake games for Casio fx-9750G PLUS calculators.</a></h2>
+
 <p>
     <a href="https://github.com/paulbearddotname/basicgames" target="_blank">GitHub Repository github.com/paulbearddotname/basicgames</a>
 </p>
 
-
-        <figure>
-            <img src="projects/basicgames/screenshots/mines1.gif" alt="Minesweeper version 1 title screen, with Exit, Help and Play options."/>
-            <img src="projects/basicgames/screenshots/mines10.gif" alt="Minesweeper version 10 title screen, with options to load a game, save a game, read the instructions, or exit."/>
-            <img src="projects/basicgames/screenshots/mines7.gif" alt="Minesweeper version 7 title screen."/>
-            <img src="projects/basicgames/screenshots/snake3.gif" alt="Snake version 3 title screen."/>
-        </figure>
-        </article>
+                <figure>
+                    <img src="projects/basicgames/screenshots/mines1.gif" alt="Minesweeper version 1 title screen, with Exit, Help and Play options."/>
+                    <img src="projects/basicgames/screenshots/mines10.gif" alt="Minesweeper version 10 title screen, with options to load a game, save a game, read the instructions, or exit."/>
+                    <img src="projects/basicgames/screenshots/mines7.gif" alt="Minesweeper version 7 title screen."/>
+                    <img src="projects/basicgames/screenshots/snake3.gif" alt="Snake version 3 title screen."/>
+                </figure>
+            </article>
         </main>
     </body>
 </html>
