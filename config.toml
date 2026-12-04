@@ -8,7 +8,7 @@ skip_content_templating = ["**"]
 
 [markdown.highlighting]
 theme = "vim"
-style = "inline"
+style = "class"
 extra_themes = ["highlighting/vim.json"]
 
 [extra]

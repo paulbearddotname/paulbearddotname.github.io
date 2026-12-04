@@ -13,8 +13,7 @@ New backup files are created as copy-on-write duplicates of source files if poss
 Files are also indexed by hash to identify moved, renamed, and duplicate files.
 Unless -q is given, older backups are pruned: after a day, one is kept for each day, and after a month, one for each week.</p>
 
-<pre>
-$ lnbackup -h
+<pre><samp><span class="prompt">$</span> <kbd>lnbackup -h</kbd>
 lnbackup version 1.5.2
 Copyright (c) 2026 Paul Beard.
 Website: paulbeard.name
@@ -31,7 +30,7 @@ Options:
  -e EXCLUDE_FROM read exclude list from file
  SRC_FROM        read source  list from file
  DEST            destination directory
-</pre>
+</samp></pre>
 
 <p>
     <a href="https://github.com/paulbearddotname/lnbackup" target="_blank">GitHub Repository github.com/paulbearddotname/lnbackup</a>

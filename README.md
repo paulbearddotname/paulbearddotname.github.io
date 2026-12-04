@@ -32,12 +32,12 @@ It warns that each project page is an orphan, which is expected: the pages have 
 ## Files
 
 - `config.toml`: the site's title, email and GitHub account, and `projects`, the list of sections on the page, in order.
-- `templates/index.html`: the page. For each project, it adds the project's HTML, then its highlighted source file, if any, then its screenshots, if any.
+- `templates/index.html`: the page. Inside `<main>`, it adds an `<article>` for each project, holding the project's HTML, then its highlighted source file, if any, then its screenshots, if any, in a `<figure>`.
 - `content/projects/<name>/index.md`: a project's HTML fragment: a heading, a description and links. The fragment is HTML, not Markdown, so it is copied as it is. Its front matter can set, under `[extra]`:
   - `source`, a source file next to `index.md` to show highlighted, and `language`, its language, such as `c` or `bash`.
   - `skip_lines`, the number of lines to leave out of the top of `source`, such as a shebang line.
-  - `screenshots`, the file names of the images in `static/projects/<name>/screenshots/`.
-- `highlighting/vim.json`: the highlighting theme, with the colours of Vim's default light colour scheme.
+  - `screenshots`, the images in `static/projects/<name>/screenshots/`, each as `{ file = "<file name>", alt = "<description>" }`. The description is read out by screen readers in place of the image, so say what the image shows.
+- `highlighting/vim.json`: the highlighting theme, with the colours of Vim's default light colour scheme, and the background of the code blocks. Zola turns it into `docs/giallo.css`, which the page links to.
 - `static/`: files copied into `docs/` as they are: `CNAME`, `.nojekyll`, which stops GitHub Pages running Jekyll, and the screenshots.
 
 ## Adding a project

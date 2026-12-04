@@ -1,35 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ config.title }}</title>
+        <link rel="stylesheet" href="giallo.css">
         <style>
-            body { font-family: sans-serif; -webkit-font-smoothing: antialiased; }
-            h1 { font-size: 2.5rem; line-height: 1.25; margin-block: 0; }
-            h2 { font-size: 1.75rem; line-height: 1.25; margin-block: 0; }
-            a { text-decoration: inherit; color: inherit; }
-            pre { white-space: pre-wrap; font-family: monospace; color: #000000; background-color: #ffffff; }
+            body {
+                font-family: sans-serif;
+                line-height: 1.5;
+                max-width: 46rem;
+                margin: 0 auto;
+                padding: 1rem;
+                -webkit-font-smoothing: antialiased;
+            }
+
+            header {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+                line-height: 1.25;
+                margin-block: 0;
+            }
+
+            header h1 {
+                flex: auto;
+                white-space: nowrap;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+                line-height: 1.25;
+                margin-block: 2.5rem 0.5rem;
+            }
+
+            a {
+                display: inline-block;
+                padding: 0.125rem 0.5rem;
+                border-radius: 4px;
+                color: #9a0606;
+                background-color: #faf4f4;
+                text-decoration: none;
+            }
+
+            a:hover {
+                background-color: #f5e8e8;
+            }
+
+            .contact {
+                flex: none;
+                display: grid;
+                grid-template-columns: auto auto;
+                gap: 0.25rem;
+                align-content: start;
+            }
+
+            .contact a {
+                display: grid;
+                grid-column: span 2;
+                grid-template-columns: subgrid;
+                column-gap: 1rem;
+            }
+
+            .contact span:last-child {
+                text-align: right;
+            }
+
+            h2 a, h2 a:hover {
+                display: inline;
+                padding: 0;
+                color: inherit;
+                background-color: transparent;
+            }
+
+            pre {
+                white-space: pre-wrap;
+                font-family: monospace;
+                font-size: 0.875rem;
+                line-height: 1.4;
+                padding: 0.75rem;
+                border-radius: 4px;
+                color: #000000;
+                background-color: #f6f6f6;
+            }
+
+            .prompt {
+                color: #af5f00;
+                user-select: none;
+            }
+
+            figure {
+                margin-inline: 0;
+            }
+
+            img {
+                max-width: 100%;
+                height: auto;
+                border-radius: 4px;
+            }
         </style>
     </head>
     <body>
-        <div style="display: flex; flex-wrap: wrap;">
-            <h1 style="flex: auto; white-space: nowrap;">{{ config.title }}</h1>
+        <header>
+            <h1>{{ config.title }}</h1>
 
-            <table style="flex: none;">
-                <tbody>
-                    <tr>
-                        <td><a href="mailto:{{ config.extra.email }}">Email</a></td>
-                        <td style="text-align: right;"><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></td>
-                    </tr>
-                    <tr>
-                        <td><a href="https://github.com/{{ config.extra.github }}" target="_blank">GitHub</a></td>
-                        <td style="text-align: right;"><a href="https://github.com/{{ config.extra.github }}" target="_blank">github.com/{{ config.extra.github }}</a></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-{% for name in config.extra.projects %}
+            <nav class="contact">
+                <a href="mailto:{{ config.extra.email }}"><span>Email</span><span>{{ config.extra.email }}</span></a>
+                <a href="https://github.com/{{ config.extra.github }}" target="_blank"><span>GitHub</span><span>github.com/{{ config.extra.github }}</span></a>
+            </nav>
+        </header>
+
+        <main>
+{%- for name in config.extra.projects %}
 {%- set project = get_page(path="projects/" ~ name ~ "/index.md") %}
 
+        <article>
 {{ project.content | safe }}
 {%- if project.extra.source %}
 {#- Highlight the source file next to the page, leaving out its first skip_lines lines. #}
@@ -43,12 +131,14 @@
 {%- endif %}
 {%- if project.extra.screenshots %}
 
-        <p>
+        <figure>
 {%- for screenshot in project.extra.screenshots %}
-            <img src="projects/{{ name }}/screenshots/{{ screenshot }}" alt="{{ screenshot }}"/>
+            <img src="projects/{{ name }}/screenshots/{{ screenshot.file }}" alt="{{ screenshot.alt }}"/>
 {%- endfor %}
-        </p>
+        </figure>
 {%- endif %}
+        </article>
 {%- endfor %}
+        </main>
     </body>
 </html>

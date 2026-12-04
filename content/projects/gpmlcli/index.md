@@ -9,8 +9,7 @@ render = false
 <p>Videos are matched by name, so a video that is already in the library is not uploaded again, and a video that is already in the directory is not downloaded again.
 Downloaded videos are given the modification time of when they were captured.</p>
 
-<pre>
-$ gpmlcli -h
+<pre><samp><span class="prompt">$</span> <kbd>gpmlcli -h</kbd>
 gpmlcli version 1.4.0
 Copyright (c) 2026 Paul Beard.
 Website: paulbeard.name
@@ -52,7 +51,7 @@ Examples:
     gpmlcli download -P 4 -C ~/Downloads
   Download a particular video to the current directory
     gpmlcli download         GH011234.MP4
-</pre>
+</samp></pre>
 
 <p>
     <a href="https://github.com/paulbearddotname/gpmlcli" target="_blank">GitHub Repository github.com/paulbearddotname/gpmlcli</a>

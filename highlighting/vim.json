@@ -3,7 +3,7 @@
     "type": "light",
     "colors": {
         "editor.foreground": "#000000",
-        "editor.background": "#ffffff"
+        "editor.background": "#f6f6f6"
     },
     "tokenColors": [
         {

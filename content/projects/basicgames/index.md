@@ -2,7 +2,12 @@
 render = false
 
 [extra]
-screenshots = ["mines1.gif", "mines10.gif", "mines7.gif", "snake3.gif"]
+screenshots = [
+    { file = "mines1.gif", alt = "Minesweeper version 1 title screen, with Exit, Help and Play options." },
+    { file = "mines10.gif", alt = "Minesweeper version 10 title screen, with options to load a game, save a game, read the instructions, or exit." },
+    { file = "mines7.gif", alt = "Minesweeper version 7 title screen." },
+    { file = "snake3.gif", alt = "Snake version 3 title screen." },
+]
 +++
 
 <h2><a id="basicgames" href="#basicgames">Basic Minesweeper and Snake games for Casio fx-9750G PLUS calculators.</a></h2>

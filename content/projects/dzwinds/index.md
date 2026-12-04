@@ -2,7 +2,9 @@
 render = false
 
 [extra]
-screenshots = ["nzone.png"]
+screenshots = [
+    { file = "nzone.png", alt = "DZ Winds forecast for the NZONE drop zone, with a time slider and a table of wind speed, gusts and direction by altitude, cloud cover and temperature." },
+]
 +++
 
 <h2><a id="dzwinds" href="#dzwinds">DZ Winds</a></h2>
