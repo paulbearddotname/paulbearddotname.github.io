@@ -1,38 +1,71 @@
 {% extends "base.html" %}
 
 {% block main %}
-{%- for name in config.extra.projects %}
-{%- set project = get_page(path="projects/" ~ name ~ "/index.md") %}
-{%- if not loop.first %}
-{% endif %}
-            <article>
-{#- The project's HTML as written, after its front matter, keeping its blank lines. #}
-{%- set html = load_data(path="content/" ~ project.relative_path, format="plain") | split(pat="+++
+{#- The introduction, as written in content/_index.md, after its front matter. #}
+{%- set intro = load_data(path="content/_index.md", format="plain") | split(pat="+++
 ") | last | trim %}
-{{ html | safe }}
-{%- if project.extra.source %}
-{#- Highlight the source file next to the page, leaving out its first skip_lines lines. #}
-{%- set lines = load_data(path="content/" ~ project.colocated_path ~ project.extra.source, format="plain") | split(pat="
-") %}
-{%- set code = lines[project.extra.skip_lines | default(value=0):] | join(sep="
-") %}
-{%- set fence = "```" ~ project.extra.language ~ "
-" ~ code ~ "```" %}
+{{ intro | safe }}
+{%- for section in config.extra.sections %}
+{%- if section.title and (loop.first or not config.extra.sections[loop.index0 - 1].title) %}
 
-{{ fence | markdown | trim | safe }}
+            <nav class="contents" aria-label="Contents">
+                <ul>
+{%- for listed in config.extra.sections %}
+{%- if listed.title %}
+{%- for name in listed.projects %}
+{%- set listed_project = get_page(path="projects/" ~ name ~ "/index.md") %}
+                    <li><a href="#{{ name }}">{{ listed_project.title }}</a></li>
+{%- endfor %}
 {%- endif %}
+{%- endfor %}
+                </ul>
+            </nav>
+{%- endif %}
+
+            <section>
+{%- if section.title %}
+                <h2 id="{{ section.title | slugify }}">{{ section.title }}</h2>
+{%- endif %}
+{%- for name in section.projects %}
+{%- set project = get_page(path="projects/" ~ name ~ "/index.md") %}
+{%- if section.title or not loop.first %}
+{% endif %}
+                <article>
+{%- if project.title %}
+                    <h3><a id="{{ name }}" href="#{{ name }}">{{ project.title }}</a></h3>
+{% endif %}
+{#- The project's HTML as written, after its front matter, keeping its blank lines. #}
+{%- set_global html = load_data(path="content/" ~ project.relative_path, format="plain") | split(pat="+++
+") | last | trim %}
+{#- Replace each <pre data-file="<file>"></pre> with the file next to the page, highlighted, leaving out its first skip_lines lines. #}
+{%- for block in project.extra.code | default(value=[]) %}
+{%- set placeholder = '<pre data-file="' ~ block.file ~ '"></pre>' %}
+{%- if placeholder not in html %}
+{{- throw(message=project.relative_path ~ " lists " ~ block.file ~ " in code, but has no " ~ placeholder) }}
+{%- endif %}
+{%- set lines = load_data(path="content/" ~ project.colocated_path ~ block.file, format="plain") | split(pat="
+") %}
+{%- set code = lines[block.skip_lines | default(value=0):] | join(sep="
+") %}
+{%- set fence = "```" ~ block.language ~ "
+" ~ code ~ "```" %}
+{%- set_global html = html | replace(from=placeholder, to=fence | markdown | trim) %}
+{%- endfor %}
+{{ html | safe }}
 {%- if project.extra.screenshots %}
 {#- Show small screenshots, such as a calculator's, screenshot_scale times bigger, with sharp pixels. #}
 {%- set scale = project.extra.screenshot_scale | default(value=1) %}
 
-                <figure>
+                    <figure>
 {%- for screenshot in project.extra.screenshots %}
 {%- set src = "projects/" ~ name ~ "/screenshots/" ~ screenshot.file %}
 {%- set image = get_image_metadata(path=src) %}
-                    <img src="{{ src }}" alt="{{ screenshot.alt }}" width="{{ image.width * scale }}" height="{{ image.height * scale }}"{% if scale > 1 %} class="pixelated"{% endif %}/>
+                        <img src="{{ src }}" alt="{{ screenshot.alt }}" width="{{ image.width * scale }}" height="{{ image.height * scale }}"{% if scale > 1 %} class="pixelated"{% endif %}/>
 {%- endfor %}
-                </figure>
+                    </figure>
 {%- endif %}
-            </article>
+                </article>
 {%- endfor %}
-{% endblock main %}
+            </section>
+{%- endfor %}
+{%- endblock main %}

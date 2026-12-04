@@ -2,16 +2,26 @@
 render = false
 
 [extra]
-source = "signature.c"
-language = "c"
+code = [
+    { file = "signature.c", language = "c" },
+    { file = "polynomials.wl", language = "wolfram" },
+]
 +++
 
-<!--
-int main(){float x=0;while(putchar((long)((x<4)?(((6.6667*x-34.5)
-*x+50.8333)*x+++82):(((-7.5*x+97)*x-398.5)*x+++619)))-10);}
+<p>This C program prints my name.</p>
 
-interpolating polynomial {0,80},{1,97},{2,117},{3,108},{4,32} = x (x ((-x/4-23/6) x+59/4)+19/3)+80
-interpolating polynomial {5,66},{6,101},{7,97},{8,114},{9,100},{10,10} = x (x (x (((119 x)/120-315/8) x+14695/24)-37345/8)+1048453/60)-25628
+<pre data-file="signature.c"></pre>
 
-int(main)(){int(x)=0;while(putchar((int)(x<5?(((-0.25*x-3.83)*x+14.7)*x+6.3)*x+++80.9:((((0.99167*x-39.375)*x+612.292)*x-4668.13)*x+17474.2)*x++-25627.1))-10);}
--->
+<details>
+<summary>How it works</summary>
+
+<p>
+    The program computes the character codes of my name with two polynomials, one for "Paul " and one for "Beard", found with these Wolfram Alpha queries:
+</p>
+
+<pre data-file="polynomials.wl"></pre>
+
+<p>
+    The brackets, as in <code>int(main)()</code>, let it do without any whitespace.
+</p>
+</details>

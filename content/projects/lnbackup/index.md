@@ -1,8 +1,7 @@
 +++
+title = "lnbackup"
 render = false
 +++
-
-<h2><a id="lnbackup" href="#lnbackup">lnbackup</a></h2>
 
 <p>lnbackup is a backup program capable of creating backup directories that mirror the source without duplicating unmodified files.</p>
 
@@ -12,6 +11,9 @@ Unmodified backup files are hard linked.
 New backup files are created as copy-on-write duplicates of source files if possible.
 Files are also indexed by hash to identify moved, renamed, and duplicate files.
 Unless -q is given, older backups are pruned: after a day, one is kept for each day, and after a month, one for each week.</p>
+
+<details>
+<summary>Usage</summary>
 
 <pre><samp><span class="prompt">$</span> <kbd>lnbackup -h</kbd>
 lnbackup version 1.5.2
@@ -31,7 +33,8 @@ Options:
  SRC_FROM        read source  list from file
  DEST            destination directory
 </samp></pre>
+</details>
 
 <p>
-    <a href="https://github.com/paulbearddotname/lnbackup" target="_blank">GitHub Repository github.com/paulbearddotname/lnbackup</a>
+    <a href="https://github.com/paulbearddotname/lnbackup">Source on GitHub</a>
 </p>

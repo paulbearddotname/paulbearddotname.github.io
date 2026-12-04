@@ -9,10 +9,10 @@
         <meta property="og:url" content="https://paulbeard.name/">
         <meta property="og:title" content="Paul&#39;s website">
         <meta property="og:description" content="Paul Beard&#39;s projects: command-line tools for backups and GoPro videos, skydiving drop zone tools, Bash one-liners, and calculator games.">
-        <title>Page not found · Paul&#39;s website</title>
+        <title>Page not found &middot; Paul&#39;s website</title>
         <link rel="icon" href="favicon.svg" type="image/svg+xml">
         <link rel="stylesheet" href="giallo-light.css">
-        <link rel="stylesheet" href="giallo-dark.css" media="(prefers-color-scheme: dark)">
+        <link rel="stylesheet" href="giallo-dark.css" media="screen and (prefers-color-scheme: dark)">
         <style>
             :root {
                 color-scheme: light dark;
@@ -46,25 +46,43 @@
             }
 
             h2 {
-                font-size: 1.5rem;
+                font-size: 1.75rem;
                 line-height: 1.25;
-                margin-block: 2.5rem 0.5rem;
+                margin-block: 3rem 0;
             }
 
-            a {
-                display: inline-block;
+            h3 {
+                font-size: 1.25rem;
+                line-height: 1.25;
+                margin-block: 2rem 0.5rem;
+            }
+
+            a, summary {
                 padding: 0.125rem 0.5rem;
                 border-radius: 4px;
                 color: #9a0606;
                 background-color: #faf4f4;
+            }
+
+            a {
+                display: inline-block;
                 text-decoration: none;
             }
 
-            a:hover, a:focus-visible {
+            summary {
+                width: fit-content;
+                cursor: pointer;
+            }
+
+            details[open] summary {
+                margin-block-end: 0.5rem;
+            }
+
+            a:hover, a:focus-visible, summary:hover, summary:focus-visible {
                 background-color: #f5e8e8;
             }
 
-            a:focus-visible {
+            a:focus-visible, summary:focus-visible {
                 outline: 2px solid currentColor;
                 outline-offset: 2px;
             }
@@ -88,7 +106,16 @@
                 text-align: right;
             }
 
-            h2 a, h2 a:hover, h2 a:focus-visible {
+            .contents ul {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.25rem 0.5rem;
+                margin-block: 2rem 0;
+                padding: 0;
+                list-style: none;
+            }
+
+            h3 a, h3 a:hover, h3 a:focus-visible {
                 display: inline;
                 padding: 0;
                 color: inherit;
@@ -104,6 +131,11 @@
                 border-radius: 4px;
                 color: #000000;
                 background-color: #f6f6f6;
+            }
+
+            :not(pre) > code {
+                font-family: monospace, monospace;
+                font-size: 0.875em;
             }
 
             .prompt {
@@ -125,18 +157,24 @@
                 image-rendering: pixelated;
             }
 
-            @media (prefers-color-scheme: dark) {
+            footer {
+                margin-block-start: 3rem;
+                font-size: 0.875rem;
+                color: #555555;
+            }
+
+            @media screen and (prefers-color-scheme: dark) {
                 body {
                     color: #dddddd;
                     background-color: #1b1b1b;
                 }
 
-                a {
+                a, summary {
                     color: #ffa8a8;
                     background-color: #2e2020;
                 }
 
-                a:hover, a:focus-visible {
+                a:hover, a:focus-visible, summary:hover, summary:focus-visible {
                     background-color: #3d2828;
                 }
 
@@ -148,6 +186,34 @@
                 .prompt {
                     color: #ffff60;
                 }
+
+                footer {
+                    color: #aaaaaa;
+                }
+            }
+
+            @media print {
+                body {
+                    max-width: none;
+                }
+
+                a, summary {
+                    padding: 0;
+                    color: inherit;
+                    background-color: transparent;
+                }
+
+                main a[href^="http"]::after {
+                    content: " (" attr(href) ")";
+                }
+
+                .contents {
+                    display: none;
+                }
+
+                details::details-content {
+                    content-visibility: visible;
+                }
             }
         </style>
     </head>
@@ -157,7 +223,7 @@
 
             <nav class="contact">
                 <a href="mailto:web@paulbeard.name"><span>Email</span><span>web@paulbeard.name</span></a>
-                <a href="https://github.com/paulbearddotname" target="_blank"><span>GitHub</span><span>github.com/paulbearddotname</span></a>
+                <a href="https://github.com/paulbearddotname"><span>GitHub</span><span>github.com/paulbearddotname</span></a>
             </nav>
         </header>
 
@@ -172,5 +238,9 @@
                 </p>
             </article>
         </main>
+
+        <footer>
+            <p>&copy; 2026 Paul Beard</p>
+        </footer>
     </body>
 </html>

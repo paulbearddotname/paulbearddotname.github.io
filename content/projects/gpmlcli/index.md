@@ -1,13 +1,15 @@
 +++
+title = "GoPro Media Library CLI"
 render = false
 +++
-
-<h2><a id="gpmlcli" href="#gpmlcli">GoPro Media Library CLI</a></h2>
 
 <p>gpmlcli is a tool for uploading, and downloading GoPro videos to, and from the GoPro Media Library.</p>
 
 <p>Videos are matched by name, so a video that is already in the library is not uploaded again, and a video that is already in the directory is not downloaded again.
 Downloaded videos are given the modification time of when they were captured.</p>
+
+<details>
+<summary>Usage</summary>
 
 <pre><samp><span class="prompt">$</span> <kbd>gpmlcli -h</kbd>
 gpmlcli version 1.4.0
@@ -52,7 +54,8 @@ Examples:
   Download a particular video to the current directory
     gpmlcli download         GH011234.MP4
 </samp></pre>
+</details>
 
 <p>
-    <a href="https://github.com/paulbearddotname/gpmlcli" target="_blank">GitHub Repository github.com/paulbearddotname/gpmlcli</a>
+    <a href="https://github.com/paulbearddotname/gpmlcli">Source on GitHub</a>
 </p>

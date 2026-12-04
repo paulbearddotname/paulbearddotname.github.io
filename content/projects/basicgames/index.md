@@ -1,4 +1,5 @@
 +++
+title = "Calculator games"
 render = false
 
 [extra]
@@ -11,8 +12,8 @@ screenshots = [
 ]
 +++
 
-<h2><a id="basicgames" href="#basicgames">Basic Minesweeper and Snake games for Casio fx-9750G PLUS calculators</a></h2>
+<p>Minesweeper and Snake games for Casio fx-9750G PLUS graphing calculators, written in the calculator's BASIC.</p>
 
 <p>
-    <a href="https://github.com/paulbearddotname/basicgames" target="_blank">GitHub Repository github.com/paulbearddotname/basicgames</a>
+    <a href="https://github.com/paulbearddotname/basicgames">Source on GitHub</a>
 </p>

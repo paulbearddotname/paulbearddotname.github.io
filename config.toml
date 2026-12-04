@@ -1,5 +1,6 @@
 base_url = "https://paulbeard.name"
 title = "Paul's website"
+author = "Paul Beard"
 description = "Paul Beard's projects: command-line tools for backups and GoPro videos, skydiving drop zone tools, Bash one-liners, and calculator games."
 output_dir = "docs"
 generate_sitemap = false
@@ -16,5 +17,21 @@ extra_themes = ["highlighting/vim.json", "highlighting/vim-dark.json"]
 [extra]
 email = "web@paulbeard.name"
 github = "paulbearddotname"
-# The sections of the page, in order: each is content/projects/<name>/index.md.
-projects = ["signature", "dzadsb", "dzwinds", "bashoneliners", "gpmlcli", "lnbackup", "basicgames"]
+
+# The sections of the page, in order, after the introduction in content/_index.md.
+# Each project is content/projects/<name>/index.md.
+# A section with a title gets a heading, and its projects are listed in the contents, which come before the first one.
+[[extra.sections]]
+projects = ["signature"]
+
+[[extra.sections]]
+title = "Skydiving"
+projects = ["dzadsb", "dzwinds"]
+
+[[extra.sections]]
+title = "Command-line tools"
+projects = ["gpmlcli", "lnbackup"]
+
+[[extra.sections]]
+title = "Odds and ends"
+projects = ["bashoneliners", "basicgames"]

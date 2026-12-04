@@ -1,10 +1,13 @@
 +++
+title = "Bash one-liners"
 render = false
 
 [extra]
-source = "bashoneliners.sh"
-language = "bash"
-skip_lines = 1
+code = [
+    { file = "bashoneliners.sh", language = "bash", skip_lines = 1 },
+]
 +++
 
-<h2><a id="bashoneliners" href="#bashoneliners">Bash one-liners</a></h2>
+<p>One-line Bash commands for everyday jobs.</p>
+
+<pre data-file="bashoneliners.sh"></pre>

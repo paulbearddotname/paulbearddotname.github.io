@@ -32,13 +32,13 @@ It warns that each project page is an orphan, which is expected: the pages have 
 
 ## Files
 
-- `config.toml`: the site's title, its description for search engines and link previews, the email and GitHub account, and `projects`, the list of sections on the page, in order.
-- `templates/base.html`: what every page shares: the `<head>`, the styles, with a dark mode, and the header.
-- `templates/index.html`: the home page. Inside `<main>`, it adds an `<article>` for each project, holding the project's HTML, then its highlighted source file, if any, then its screenshots, if any, in a `<figure>`, with their sizes read from the image files.
+- `config.toml`: the site's title and author, its description for search engines and link previews, the email and GitHub account, and `sections`, the sections of the page, in order. Each section lists its projects. A section with a `title` gets a heading, and its projects are listed in the contents, which come before the first such section.
+- `templates/base.html`: what every page shares: the `<head>`, the styles, with a dark mode and print styles, the header and the footer.
+- `templates/index.html`: the home page. Inside `<main>`, it adds the introduction, then a `<section>` for each section, with an `<article>` for each project, holding the project's title as a heading, the project's HTML with its code highlighted, then its screenshots, if any, in a `<figure>`, with their sizes read from the image files.
 - `templates/404.html`: the page GitHub Pages shows for an address that doesn't exist. GitHub Pages shows it at that address, so its `<base href="/">` makes it load its files from the site root. Opened as a file, it shows unstyled.
-- `content/projects/<name>/index.md`: a project's HTML fragment: a heading, a description and links. The fragment is HTML, not Markdown, so it is copied as it is. Its front matter can set, under `[extra]`:
-  - `source`, a source file next to `index.md` to show highlighted, and `language`, its language, such as `c` or `bash`.
-  - `skip_lines`, the number of lines to leave out of the top of `source`, such as a shebang line.
+- `content/_index.md`: the introduction at the top of the home page, as HTML.
+- `content/projects/<name>/index.md`: a project's HTML fragment: a description and links. The fragment is HTML, not Markdown, so it is copied as it is. Its front matter sets `title`, the project's heading and its name in the contents. A project without a title, such as the signature, has no heading. Under `[extra]`, the front matter can set:
+  - `code`, the files next to `index.md` to show highlighted, each as `{ file = "<file name>", language = "<language>" }`, such as `c`, `bash` or `wolfram`. Add `skip_lines = <number>` to leave out lines at the top of the file, such as a shebang line. Each file's code goes where the HTML has `<pre data-file="<file name>"></pre>`, and the build fails if that is missing.
   - `screenshots`, the images in `static/projects/<name>/screenshots/`, each as `{ file = "<file name>", alt = "<description>" }`. The description is read out by screen readers in place of the image, so say what the image shows.
   - `screenshot_scale`, how many times bigger to show the screenshots, with sharp pixels, for small images such as a calculator's.
 - `highlighting/vim.json` and `highlighting/vim-dark.json`: the highlighting themes, with the colours of Vim's default light and dark colour schemes, and the background of the code blocks. Zola turns them into `docs/giallo-light.css` and `docs/giallo-dark.css`, and the pages use the dark one in dark mode.
@@ -46,7 +46,7 @@ It warns that each project page is an orphan, which is expected: the pages have 
 
 ## Adding a project
 
-1. Create `content/projects/<name>/index.md`, with `render = false` in its front matter, so that the project has no page of its own. Use any other project as a template.
-2. Optionally, add a source file next to it, or screenshots under `static/projects/<name>/screenshots/`, and name them in the front matter.
-3. Add `<name>` to `projects` in `config.toml`, where it should appear on the page.
+1. Create `content/projects/<name>/index.md`, with a `title`, and `render = false` so that the project has no page of its own. Use any other project as a template. To show long output, such as a tool's help, fold it into `<details>` with a `<summary>`, as `gpmlcli` does.
+2. Optionally, add code files next to it, or screenshots under `static/projects/<name>/screenshots/`, and name them in the front matter.
+3. Add `<name>` to the `projects` of a section in `config.toml`, where it should appear on the page.
 4. Run `make`, and commit the change with the regenerated `docs/`.
