@@ -60,7 +60,7 @@
 {%- for screenshot in project.extra.screenshots %}
 {%- set src = "projects/" ~ name ~ "/screenshots/" ~ screenshot.file %}
 {%- set image = get_image_metadata(path=src) %}
-                        <img src="{{ src }}" alt="{{ screenshot.alt }}" width="{{ image.width * scale }}" height="{{ image.height * scale }}"{% if scale > 1 %} class="pixelated"{% endif %}/>
+                        <img src="{{ src }}" alt="{{ screenshot.alt }}" width="{{ image.width * scale }}" height="{{ image.height * scale }}"{% if scale > 1 %} class="pixelated"{% endif %}>
 {%- endfor %}
                     </figure>
 {%- endif %}
