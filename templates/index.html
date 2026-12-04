@@ -12,10 +12,15 @@
                 <ul>
 {%- for listed in config.extra.sections %}
 {%- if listed.title %}
+                    <li>
+                        <p>{{ listed.title }}</p>
+                        <ul>
 {%- for name in listed.projects %}
 {%- set listed_project = get_page(path="projects/" ~ name ~ "/index.md") %}
-                    <li><a href="#{{ name }}">{{ listed_project.title }}</a></li>
+                            <li><a href="#{{ name }}">{{ listed_project.title }}</a></li>
 {%- endfor %}
+                        </ul>
+                    </li>
 {%- endif %}
 {%- endfor %}
                 </ul>
