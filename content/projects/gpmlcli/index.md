@@ -2,7 +2,7 @@
 render = false
 +++
 
-<h2><a id="gpmlcli" href="#gpmlcli">GoPro Media Library CLI.</a></h2>
+<h2><a id="gpmlcli" href="#gpmlcli">GoPro Media Library CLI</a></h2>
 
 <p>gpmlcli is a tool for uploading, and downloading GoPro videos to, and from the GoPro Media Library.</p>
 

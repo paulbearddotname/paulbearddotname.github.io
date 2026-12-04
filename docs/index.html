@@ -3,15 +3,28 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Paul Beard&#39;s projects: command-line tools for backups and GoPro videos, skydiving drop zone tools, Bash one-liners, and calculator games.">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://paulbeard.name/">
+        <meta property="og:title" content="Paul&#39;s website">
+        <meta property="og:description" content="Paul Beard&#39;s projects: command-line tools for backups and GoPro videos, skydiving drop zone tools, Bash one-liners, and calculator games.">
         <title>Paul&#39;s website</title>
-        <link rel="stylesheet" href="giallo.css">
+        <link rel="icon" href="favicon.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="giallo-light.css">
+        <link rel="stylesheet" href="giallo-dark.css" media="(prefers-color-scheme: dark)">
         <style>
+            :root {
+                color-scheme: light dark;
+            }
+
             body {
                 font-family: sans-serif;
                 line-height: 1.5;
                 max-width: 46rem;
                 margin: 0 auto;
                 padding: 1rem;
+                color: #000000;
+                background-color: #ffffff;
                 -webkit-font-smoothing: antialiased;
             }
 
@@ -46,8 +59,13 @@
                 text-decoration: none;
             }
 
-            a:hover {
+            a:hover, a:focus-visible {
                 background-color: #f5e8e8;
+            }
+
+            a:focus-visible {
+                outline: 2px solid currentColor;
+                outline-offset: 2px;
             }
 
             .contact {
@@ -69,7 +87,7 @@
                 text-align: right;
             }
 
-            h2 a, h2 a:hover {
+            h2 a, h2 a:hover, h2 a:focus-visible {
                 display: inline;
                 padding: 0;
                 color: inherit;
@@ -101,6 +119,35 @@
                 height: auto;
                 border-radius: 4px;
             }
+
+            .pixelated {
+                image-rendering: pixelated;
+            }
+
+            @media (prefers-color-scheme: dark) {
+                body {
+                    color: #dddddd;
+                    background-color: #1b1b1b;
+                }
+
+                a {
+                    color: #ffa8a8;
+                    background-color: #2e2020;
+                }
+
+                a:hover, a:focus-visible {
+                    background-color: #3d2828;
+                }
+
+                pre {
+                    color: #dddddd;
+                    background-color: #262626;
+                }
+
+                .prompt {
+                    color: #ffff60;
+                }
+            }
         </style>
     </head>
     <body>
@@ -125,9 +172,9 @@ interpolating polynomial {5,66},{6,101},{7,97},{8,114},{9,100},{10,10} = x (x (x
 int(main)(){int(x)=0;while(putchar((int)(x<5?(((-0.25*x-3.83)*x+14.7)*x+6.3)*x+++80.9:((((0.99167*x-39.375)*x+612.292)*x-4668.13)*x+17474.2)*x++-25627.1))-10);}
 -->
 
-<pre class="giallo z-code" ><code data-lang="c"><span class="giallo-l"><span class="z-5">#include</span><span class="z-4"> &lt;stdio.h&gt;</span></span>
-<span class="giallo-l"><span class="z-2">int</span><span>(main)(){</span><span class="z-2">int</span><span>(x)=</span><span class="z-4">0</span><span>;</span><span class="z-3">while</span><span>(putchar((</span><span class="z-2">int</span><span>)(x&lt;</span><span class="z-4">5</span><span>?(((-</span><span class="z-4">0.25</span><span>*x-</span><span class="z-4">3.83</span><span>)*x+</span><span class="z-4">14.7</span><span>)*x+</span><span class="z-4">6.3</span><span>)*x++</span></span>
-<span class="giallo-l"><span>+</span><span class="z-4">80.9</span><span>:((((</span><span class="z-4">0.99167</span><span>*x-</span><span class="z-4">39.375</span><span>)*x+</span><span class="z-4">612.292</span><span>)*x-</span><span class="z-4">4668.13</span><span>)*x+</span><span class="z-4">17474.2</span><span>)*x++-</span><span class="z-4">25627.1</span><span>))-</span><span class="z-4">10</span><span>);}</span></span></code></pre>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="c"><span class="giallo-l"><span class="z-l-5 z-d-3">#</span><span class="z-l-5 z-d-3">include</span><span class="z-l-4 z-d-4"> &lt;</span><span class="z-l-4 z-d-4">stdio.h</span><span class="z-l-4 z-d-4">&gt;</span></span>
+<span class="giallo-l"><span class="z-l-2 z-d-1">int</span><span>(</span><span>main</span><span>)</span><span>(</span><span>)</span><span>{</span><span class="z-l-2 z-d-1">int</span><span>(</span><span>x</span><span>)</span><span>=</span><span class="z-l-4 z-d-4">0</span><span>;</span><span class="z-l-3 z-d-6">while</span><span>(</span><span>putchar</span><span>(</span><span>(</span><span class="z-l-2 z-d-1">int</span><span>)</span><span>(</span><span>x</span><span>&lt;</span><span class="z-l-4 z-d-4">5</span><span>?</span><span>(</span><span>(</span><span>(</span><span>-</span><span class="z-l-4 z-d-4">0</span><span class="z-l-4 z-d-4">.</span><span class="z-l-4 z-d-4">25</span><span>*</span><span>x</span><span>-</span><span class="z-l-4 z-d-4">3</span><span class="z-l-4 z-d-4">.</span><span class="z-l-4 z-d-4">83</span><span>)</span><span>*</span><span>x</span><span>+</span><span class="z-l-4 z-d-4">14</span><span class="z-l-4 z-d-4">.</span><span class="z-l-4 z-d-4">7</span><span>)</span><span>*</span><span>x</span><span>+</span><span class="z-l-4 z-d-4">6</span><span class="z-l-4 z-d-4">.</span><span class="z-l-4 z-d-4">3</span><span>)</span><span>*</span><span>x</span><span>++</span></span>
+<span class="giallo-l"><span>+</span><span class="z-l-4 z-d-4">80</span><span class="z-l-4 z-d-4">.</span><span class="z-l-4 z-d-4">9</span><span>:</span><span>(</span><span>(</span><span>(</span><span>(</span><span class="z-l-4 z-d-4">0</span><span class="z-l-4 z-d-4">.</span><span class="z-l-4 z-d-4">99167</span><span>*</span><span>x</span><span>-</span><span class="z-l-4 z-d-4">39</span><span class="z-l-4 z-d-4">.</span><span class="z-l-4 z-d-4">375</span><span>)</span><span>*</span><span>x</span><span>+</span><span class="z-l-4 z-d-4">612</span><span class="z-l-4 z-d-4">.</span><span class="z-l-4 z-d-4">292</span><span>)</span><span>*</span><span>x</span><span>-</span><span class="z-l-4 z-d-4">4668</span><span class="z-l-4 z-d-4">.</span><span class="z-l-4 z-d-4">13</span><span>)</span><span>*</span><span>x</span><span>+</span><span class="z-l-4 z-d-4">17474</span><span class="z-l-4 z-d-4">.</span><span class="z-l-4 z-d-4">2</span><span>)</span><span>*</span><span>x</span><span>++</span><span>-</span><span class="z-l-4 z-d-4">25627</span><span class="z-l-4 z-d-4">.</span><span class="z-l-4 z-d-4">1</span><span>)</span><span>)</span><span>-</span><span class="z-l-4 z-d-4">10</span><span>)</span><span>;</span><span>}</span></span></code></pre>
             </article>
 
             <article>
@@ -142,7 +189,7 @@ int(main)(){int(x)=0;while(putchar((int)(x<5?(((-0.25*x-3.83)*x+14.7)*x+6.3)*x++
 </p>
 
                 <figure>
-                    <img src="projects/dzadsb/screenshots/nzone.png" alt="DZ ADS-B on a phone, tracking a Cessna 208 over the NZONE drop zone at 15,000 feet above ground, climbing at 2,611 feet per minute."/>
+                    <img src="projects/dzadsb/screenshots/nzone.png" alt="DZ ADS-B on a phone, tracking a Cessna 208 over the NZONE drop zone at 15,000 feet above ground, climbing at 2,611 feet per minute." width="236" height="511"/>
                 </figure>
             </article>
 
@@ -158,24 +205,24 @@ int(main)(){int(x)=0;while(putchar((int)(x<5?(((-0.25*x-3.83)*x+14.7)*x+6.3)*x++
 </p>
 
                 <figure>
-                    <img src="projects/dzwinds/screenshots/nzone.png" alt="DZ Winds forecast for the NZONE drop zone, with a time slider and a table of wind speed, gusts and direction by altitude, cloud cover and temperature."/>
+                    <img src="projects/dzwinds/screenshots/nzone.png" alt="DZ Winds forecast for the NZONE drop zone, with a time slider and a table of wind speed, gusts and direction by altitude, cloud cover and temperature." width="511" height="236"/>
                 </figure>
             </article>
 
             <article>
-<h2><a id="bashoneliners" href="#bashoneliners">Bash oneliners.</a></h2>
+<h2><a id="bashoneliners" href="#bashoneliners">Bash one-liners</a></h2>
 
-<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-1"># Find large files and directories:</span></span>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-l-1 z-d-2">#</span><span class="z-l-1 z-d-2"> Find large files and directories:</span></span>
 <span class="giallo-l"></span>
-<span class="giallo-l"><span class="z-3">du</span><span class="z-5"> -amx</span><span class="z-4"> /</span><span>|</span><span class="z-3">sort</span><span class="z-5"> -t</span><span class="z-3">$&#39;</span><span class="z-5">\t</span><span class="z-3">&#39;</span><span class="z-5"> -k1nr,1</span><span>|</span><span class="z-3">head</span><span class="z-5"> -100</span><span>|</span><span class="z-3">sort</span><span class="z-5"> -t</span><span class="z-3">$&#39;</span><span class="z-5">\t</span><span class="z-3">&#39;</span><span class="z-5"> -k2,2</span></span>
+<span class="giallo-l"><span class="z-l-3 z-d-6">du</span><span class="z-l-5 z-d-5"> -</span><span class="z-l-5 z-d-5">amx</span><span class="z-l-4 z-d-4"> /</span><span>|</span><span class="z-l-3 z-d-6">sort</span><span class="z-l-5 z-d-5"> -</span><span class="z-l-5 z-d-5">t</span><span class="z-l-3 z-d-6">$&#39;</span><span class="z-l-5 z-d-5">\t</span><span class="z-l-3 z-d-6">&#39;</span><span class="z-l-5 z-d-5"> -</span><span class="z-l-5 z-d-5">k1nr,1</span><span>|</span><span class="z-l-3 z-d-6">head</span><span class="z-l-5 z-d-5"> -</span><span class="z-l-5 z-d-5">100</span><span>|</span><span class="z-l-3 z-d-6">sort</span><span class="z-l-5 z-d-5"> -</span><span class="z-l-5 z-d-5">t</span><span class="z-l-3 z-d-6">$&#39;</span><span class="z-l-5 z-d-5">\t</span><span class="z-l-3 z-d-6">&#39;</span><span class="z-l-5 z-d-5"> -</span><span class="z-l-5 z-d-5">k2,2</span></span>
 <span class="giallo-l"></span>
-<span class="giallo-l"><span class="z-1"># Convert TSV files to CSV:</span></span>
+<span class="giallo-l"><span class="z-l-1 z-d-2">#</span><span class="z-l-1 z-d-2"> Convert TSV files to CSV:</span></span>
 <span class="giallo-l"></span>
-<span class="giallo-l"><span class="z-3">sed &#39;</span><span class="z-4">s/&quot;/&quot;&quot;/g;s/</span><span class="z-3">&#39;$&#39;</span><span class="z-5">\t</span><span class="z-3">&#39;&#39;</span><span class="z-4">/&quot;,&quot;/g;s/^/&quot;/;s/$/&quot;/</span><span class="z-3">&#39;</span></span></code></pre>
+<span class="giallo-l"><span class="z-l-3 z-d-6">sed</span><span class="z-l-3 z-d-6"> &#39;</span><span class="z-l-4 z-d-4">s/&quot;/&quot;&quot;/g;s/</span><span class="z-l-3 z-d-6">&#39;</span><span class="z-l-3 z-d-6">$&#39;</span><span class="z-l-5 z-d-5">\t</span><span class="z-l-3 z-d-6">&#39;</span><span class="z-l-3 z-d-6">&#39;</span><span class="z-l-4 z-d-4">/&quot;,&quot;/g;s/^/&quot;/;s/$/&quot;/</span><span class="z-l-3 z-d-6">&#39;</span></span></code></pre>
             </article>
 
             <article>
-<h2><a id="gpmlcli" href="#gpmlcli">GoPro Media Library CLI.</a></h2>
+<h2><a id="gpmlcli" href="#gpmlcli">GoPro Media Library CLI</a></h2>
 
 <p>gpmlcli is a tool for uploading, and downloading GoPro videos to, and from the GoPro Media Library.</p>
 
@@ -232,7 +279,7 @@ Examples:
             </article>
 
             <article>
-<h2><a id="lnbackup" href="#lnbackup">lnbackup.</a></h2>
+<h2><a id="lnbackup" href="#lnbackup">lnbackup</a></h2>
 
 <p>lnbackup is a backup program capable of creating backup directories that mirror the source without duplicating unmodified files.</p>
 
@@ -268,19 +315,20 @@ Options:
             </article>
 
             <article>
-<h2><a id="basicgames" href="#basicgames">Basic Minesweeper and Snake games for Casio fx-9750G PLUS calculators.</a></h2>
+<h2><a id="basicgames" href="#basicgames">Basic Minesweeper and Snake games for Casio fx-9750G PLUS calculators</a></h2>
 
 <p>
     <a href="https://github.com/paulbearddotname/basicgames" target="_blank">GitHub Repository github.com/paulbearddotname/basicgames</a>
 </p>
 
                 <figure>
-                    <img src="projects/basicgames/screenshots/mines1.gif" alt="Minesweeper version 1 title screen, with Exit, Help and Play options."/>
-                    <img src="projects/basicgames/screenshots/mines10.gif" alt="Minesweeper version 10 title screen, with options to load a game, save a game, read the instructions, or exit."/>
-                    <img src="projects/basicgames/screenshots/mines7.gif" alt="Minesweeper version 7 title screen."/>
-                    <img src="projects/basicgames/screenshots/snake3.gif" alt="Snake version 3 title screen."/>
+                    <img src="projects/basicgames/screenshots/mines1.gif" alt="Minesweeper version 1 title screen, with Exit, Help and Play options." width="256" height="128" class="pixelated"/>
+                    <img src="projects/basicgames/screenshots/mines10.gif" alt="Minesweeper version 10 title screen, with options to load a game, save a game, read the instructions, or exit." width="256" height="128" class="pixelated"/>
+                    <img src="projects/basicgames/screenshots/mines7.gif" alt="Minesweeper version 7 title screen." width="256" height="128" class="pixelated"/>
+                    <img src="projects/basicgames/screenshots/snake3.gif" alt="Snake version 3 title screen." width="256" height="128" class="pixelated"/>
                 </figure>
             </article>
+
         </main>
     </body>
 </html>

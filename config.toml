@@ -1,5 +1,6 @@
 base_url = "https://paulbeard.name"
 title = "Paul's website"
+description = "Paul Beard's projects: command-line tools for backups and GoPro videos, skydiving drop zone tools, Bash one-liners, and calculator games."
 output_dir = "docs"
 generate_sitemap = false
 generate_robots_txt = false
@@ -7,9 +8,10 @@ generate_robots_txt = false
 skip_content_templating = ["**"]
 
 [markdown.highlighting]
-theme = "vim"
+light_theme = "vim"
+dark_theme = "vim-dark"
 style = "class"
-extra_themes = ["highlighting/vim.json"]
+extra_themes = ["highlighting/vim.json", "highlighting/vim-dark.json"]
 
 [extra]
 email = "web@paulbeard.name"

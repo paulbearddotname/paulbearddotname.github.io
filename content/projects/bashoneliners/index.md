@@ -7,4 +7,4 @@ language = "bash"
 skip_lines = 1
 +++
 
-<h2><a id="bashoneliners" href="#bashoneliners">Bash oneliners.</a></h2>
+<h2><a id="bashoneliners" href="#bashoneliners">Bash one-liners</a></h2>

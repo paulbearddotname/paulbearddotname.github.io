@@ -1,119 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ config.title }}</title>
-        <link rel="stylesheet" href="giallo.css">
-        <style>
-            body {
-                font-family: sans-serif;
-                line-height: 1.5;
-                max-width: 46rem;
-                margin: 0 auto;
-                padding: 1rem;
-                -webkit-font-smoothing: antialiased;
-            }
+{% extends "base.html" %}
 
-            header {
-                display: flex;
-                flex-wrap: wrap;
-            }
-
-            h1 {
-                font-size: 2.5rem;
-                line-height: 1.25;
-                margin-block: 0;
-            }
-
-            header h1 {
-                flex: auto;
-                white-space: nowrap;
-            }
-
-            h2 {
-                font-size: 1.5rem;
-                line-height: 1.25;
-                margin-block: 2.5rem 0.5rem;
-            }
-
-            a {
-                display: inline-block;
-                padding: 0.125rem 0.5rem;
-                border-radius: 4px;
-                color: #9a0606;
-                background-color: #faf4f4;
-                text-decoration: none;
-            }
-
-            a:hover {
-                background-color: #f5e8e8;
-            }
-
-            .contact {
-                flex: none;
-                display: grid;
-                grid-template-columns: auto auto;
-                gap: 0.25rem;
-                align-content: start;
-            }
-
-            .contact a {
-                display: grid;
-                grid-column: span 2;
-                grid-template-columns: subgrid;
-                column-gap: 1rem;
-            }
-
-            .contact span:last-child {
-                text-align: right;
-            }
-
-            h2 a, h2 a:hover {
-                display: inline;
-                padding: 0;
-                color: inherit;
-                background-color: transparent;
-            }
-
-            pre {
-                white-space: pre-wrap;
-                font-family: monospace;
-                font-size: 0.875rem;
-                line-height: 1.4;
-                padding: 0.75rem;
-                border-radius: 4px;
-                color: #000000;
-                background-color: #f6f6f6;
-            }
-
-            .prompt {
-                color: #af5f00;
-                user-select: none;
-            }
-
-            figure {
-                margin-inline: 0;
-            }
-
-            img {
-                max-width: 100%;
-                height: auto;
-                border-radius: 4px;
-            }
-        </style>
-    </head>
-    <body>
-        <header>
-            <h1>{{ config.title }}</h1>
-
-            <nav class="contact">
-                <a href="mailto:{{ config.extra.email }}"><span>Email</span><span>{{ config.extra.email }}</span></a>
-                <a href="https://github.com/{{ config.extra.github }}" target="_blank"><span>GitHub</span><span>github.com/{{ config.extra.github }}</span></a>
-            </nav>
-        </header>
-
-        <main>
+{% block main %}
 {%- for name in config.extra.projects %}
 {%- set project = get_page(path="projects/" ~ name ~ "/index.md") %}
 {%- if not loop.first %}
@@ -135,15 +22,17 @@
 {{ fence | markdown | trim | safe }}
 {%- endif %}
 {%- if project.extra.screenshots %}
+{#- Show small screenshots, such as a calculator's, screenshot_scale times bigger, with sharp pixels. #}
+{%- set scale = project.extra.screenshot_scale | default(value=1) %}
 
                 <figure>
 {%- for screenshot in project.extra.screenshots %}
-                    <img src="projects/{{ name }}/screenshots/{{ screenshot.file }}" alt="{{ screenshot.alt }}"/>
+{%- set src = "projects/" ~ name ~ "/screenshots/" ~ screenshot.file %}
+{%- set image = get_image_metadata(path=src) %}
+                    <img src="{{ src }}" alt="{{ screenshot.alt }}" width="{{ image.width * scale }}" height="{{ image.height * scale }}"{% if scale > 1 %} class="pixelated"{% endif %}/>
 {%- endfor %}
                 </figure>
 {%- endif %}
             </article>
 {%- endfor %}
-        </main>
-    </body>
-</html>
+{% endblock main %}

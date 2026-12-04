@@ -2,7 +2,7 @@
 render = false
 +++
 
-<h2><a id="lnbackup" href="#lnbackup">lnbackup.</a></h2>
+<h2><a id="lnbackup" href="#lnbackup">lnbackup</a></h2>
 
 <p>lnbackup is a backup program capable of creating backup directories that mirror the source without duplicating unmodified files.</p>
 
