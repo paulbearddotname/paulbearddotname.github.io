@@ -21,7 +21,7 @@ code = [
 
 <pre data-file="polynomials.wl"></pre>
 
-<p>
-    The brackets, as in <code>int(main)()</code>, let it do without any whitespace.
-</p>
+<figure>
+    <img src="projects/signature/how-it-works.svg" alt="A chart of the two polynomials for x from 0 to 10, with each whole number of x marked with the character it prints, spelling Paul Beard and a newline, above a table of each value, its integer and its character." width="720" height="590">
+</figure>
 </details>
