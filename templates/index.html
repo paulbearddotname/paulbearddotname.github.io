@@ -56,18 +56,39 @@
 " ~ code ~ "```" %}
 {%- set_global html = html | replace(from=placeholder, to=fence | markdown | trim) %}
 {%- endfor %}
-{{ html | safe }}
+{#- The screenshots go where the HTML has <figure data-screenshots></figure>, or after it. #}
+{%- set parts = html | split(pat="<figure data-screenshots></figure>") %}
+{{ parts | first | trim | safe }}
 {%- if project.extra.screenshots %}
 {#- Show small screenshots, such as a calculator's, screenshot_scale times bigger, with sharp pixels. #}
 {%- set scale = project.extra.screenshot_scale | default(value=1) %}
 
                     <figure>
+{#- The screenshots are in static/projects/<name>/<screenshot_folder>/, or in static/projects/<name>/ when screenshot_folder is empty. #}
+{%- set folder = project.extra.screenshot_folder | default(value="screenshots") %}
+{%- set base = "projects/" ~ name ~ "/" %}
 {%- for screenshot in project.extra.screenshots %}
-{%- set src = "projects/" ~ name ~ "/screenshots/" ~ screenshot.file %}
+{%- if folder %}
+{%- set src = base ~ folder ~ "/" ~ screenshot.file %}
+{%- else %}
+{%- set src = base ~ screenshot.file %}
+{%- endif %}
 {%- set image = get_image_metadata(path=src) %}
+{#- A screenshot with an href, relative to static/projects/<name>/, links there, with its name under it. #}
+{%- if screenshot.href %}
+                        <a href="{{ base ~ screenshot.href }}">
+                            <img src="{{ src }}" alt="{{ screenshot.alt }}" width="{{ image.width * scale }}" height="{{ image.height * scale }}" class="pixelated">
+                            {{ screenshot.name }}
+                        </a>
+{%- else %}
                         <img src="{{ src }}" alt="{{ screenshot.alt }}" width="{{ image.width * scale }}" height="{{ image.height * scale }}"{% if scale > 1 %} class="pixelated"{% endif %}>
+{%- endif %}
 {%- endfor %}
                     </figure>
+{%- endif %}
+{%- if parts | length > 1 %}
+
+{{ parts | last | trim | safe }}
 {%- endif %}
                 </article>
 {%- endfor %}

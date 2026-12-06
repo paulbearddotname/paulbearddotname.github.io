@@ -1,0 +1,148 @@
+/*
+ * The keypad is one grid of 30 columns, so that rows of 6 keys (5 columns
+ * each) and rows of 5 keys (6 columns each) share it. Its sides line up with
+ * the screen's pixels, so that F1 to F6 sit under the screen's bottom row.
+ * Its sizes are in cqi, hundredths of the calculator's width, so that it
+ * scales with the screen.
+ */
+#keypad {
+    display: grid;
+    grid-template-columns: repeat(30, minmax(0, 1fr));
+    gap: 1.2cqi;
+    margin: 0;
+    padding: 2.5cqi 3cqi 3cqi;
+    border-radius: 0 0 1.5cqi 1.5cqi;
+    background: var(--keypad);
+    list-style: none;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#keypad li {
+    display: flex;
+    grid-column: span 5;
+}
+
+#keypad li.n {
+    grid-column: span 6;
+}
+
+#keypad li.f {
+    margin-block-end: 1.2cqi;
+}
+
+#keypad li.left {
+    grid-row: 2 / 4;
+    grid-column: 21 / 24;
+    align-self: center;
+}
+
+#keypad li.up {
+    grid-row: 2;
+    grid-column: 24 / 28;
+}
+
+#keypad li.right {
+    grid-row: 2 / 4;
+    grid-column: 28 / 31;
+    align-self: center;
+}
+
+#keypad li.down {
+    grid-row: 3;
+    grid-column: 24 / 28;
+}
+
+#keypad button {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+    height: 9cqi;
+    min-height: 0;
+    padding: 0.5cqi;
+    border: 0;
+    border-radius: 1.2cqi;
+    color: var(--key-text);
+    background: var(--key);
+    font: 600 3.3cqi sans-serif;
+    line-height: 1.1;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#keypad button:hover {
+    background: var(--key-hover);
+}
+
+#keypad button.down {
+    filter: brightness(0.85);
+}
+
+#keypad li.f button {
+    height: 7.5cqi;
+    color: var(--key-f-text);
+    background: var(--key-f);
+}
+
+#keypad li.f .shift {
+    color: var(--label-f);
+}
+
+#keypad li.shift-key button {
+    background: var(--key-shift);
+}
+
+#keypad li.alpha-key button {
+    background: var(--key-alpha);
+}
+
+#keypad li.del button {
+    background: var(--key-del);
+}
+
+#keypad li.exe button {
+    color: var(--key-exe-text);
+    background: var(--key-exe);
+}
+
+#keypad li.exe .shift {
+    color: var(--key-exe-text);
+}
+
+#keypad li.left button,
+#keypad li.up button,
+#keypad li.right button,
+#keypad li.down button {
+    justify-content: center;
+    height: 8cqi;
+}
+
+#keypad li.left .above,
+#keypad li.up .above,
+#keypad li.right .above,
+#keypad li.down .above {
+    display: none;
+}
+
+/* The labels printed above each key: SHIFT's on the left, ALPHA's on the right */
+#keypad .above {
+    display: flex;
+    justify-content: center;
+    gap: 1.2cqi;
+    min-height: 1.2em;
+    font-size: 2.3cqi;
+    line-height: 1.2;
+}
+
+#keypad .shift {
+    color: var(--label-shift);
+}
+
+#keypad .alpha {
+    color: var(--label-alpha);
+}
