@@ -11,6 +11,10 @@ source = "https://github.com/paulbearddotname/gpmlcli"
 <p>Videos are matched by name, so a video that is already in the library is not uploaded again, and a video that is already in the directory is not downloaded again.
 Downloaded videos are given the modification time of when they were captured.</p>
 
+<figure>
+    <img src="projects/gpmlcli/gpmlcli.svg" alt="gpmlcli: upload videos to, and download them from, the GoPro Media Library, matched by name." width="1200" height="630">
+</figure>
+
 <details>
 <summary>Usage</summary>
 

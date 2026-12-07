@@ -15,11 +15,15 @@ New backup files are created as copy-on-write duplicates of source files if poss
 Files are also indexed by hash to identify moved, renamed, and duplicate files.
 Unless -q is given, older backups are pruned: after a day, one is kept for each day, and after a month, one for each week.</p>
 
+<figure>
+    <img src="projects/lnbackup/lnbackup.svg" alt="lnbackup: each backup is a full mirror, and unchanged files are hard linked to one copy." width="1200" height="630">
+</figure>
+
 <details>
 <summary>Usage</summary>
 
 <pre><samp><span class="prompt">$</span> <kbd>lnbackup -h</kbd>
-lnbackup version 1.5.2
+lnbackup version 1.6.0
 Copyright (c) 2026 Paul Beard.
 Website: paulbeard.name
 

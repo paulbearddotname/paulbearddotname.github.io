@@ -16,4 +16,8 @@ screenshots = [
 
 <p>Minesweeper and Snake games, written in Casio BASIC for the Casio fx-9750G PLUS calculator.</p>
 
+<figure>
+    <img src="projects/basicgames/illustration.svg" alt="A Casio fx-9750G PLUS calculator showing the Mines V7 title screen, the game files, and the emulator showing the Snake V3 title screen in a browser." width="1200" height="700">
+</figure>
+
 <p>Pick a game to play it in a browser, in an emulator with an on-screen keypad and keyboard support.</p>
