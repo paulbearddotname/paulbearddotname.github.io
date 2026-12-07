@@ -258,10 +258,13 @@ Options:
 <p>One-line Bash commands for everyday jobs.</p>
 
 <pre class="giallo z-l-code z-d-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-l-1 z-d-2">#</span><span class="z-l-1 z-d-2"> Find large files and directories:</span></span>
+<span class="giallo-l"><span class="z-l-1 z-d-2">#</span><span class="z-l-1 z-d-2"> du sizes everything on this filesystem in MB, sort puts the largest first,</span></span>
+<span class="giallo-l"><span class="z-l-1 z-d-2">#</span><span class="z-l-1 z-d-2"> head keeps the top 100, and the last sort orders them by path.</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-l-3 z-d-6">du</span><span class="z-l-5 z-d-5"> -</span><span class="z-l-5 z-d-5">amx</span><span class="z-l-4 z-d-4"> /</span><span>|</span><span class="z-l-3 z-d-6">sort</span><span class="z-l-5 z-d-5"> -</span><span class="z-l-5 z-d-5">t</span><span class="z-l-3 z-d-6">$&#39;</span><span class="z-l-5 z-d-5">\t</span><span class="z-l-3 z-d-6">&#39;</span><span class="z-l-5 z-d-5"> -</span><span class="z-l-5 z-d-5">k1nr,1</span><span>|</span><span class="z-l-3 z-d-6">head</span><span class="z-l-5 z-d-5"> -</span><span class="z-l-5 z-d-5">100</span><span>|</span><span class="z-l-3 z-d-6">sort</span><span class="z-l-5 z-d-5"> -</span><span class="z-l-5 z-d-5">t</span><span class="z-l-3 z-d-6">$&#39;</span><span class="z-l-5 z-d-5">\t</span><span class="z-l-3 z-d-6">&#39;</span><span class="z-l-5 z-d-5"> -</span><span class="z-l-5 z-d-5">k2,2</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-l-1 z-d-2">#</span><span class="z-l-1 z-d-2"> Convert TSV files to CSV:</span></span>
+<span class="giallo-l"><span class="z-l-1 z-d-2">#</span><span class="z-l-1 z-d-2"> Double each quote, turn each tab into &quot;,&quot;, then quote the start and end of the line.</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span class="z-l-3 z-d-6">sed</span><span class="z-l-3 z-d-6"> &#39;</span><span class="z-l-4 z-d-4">s/&quot;/&quot;&quot;/g;s/</span><span class="z-l-3 z-d-6">&#39;</span><span class="z-l-3 z-d-6">$&#39;</span><span class="z-l-5 z-d-5">\t</span><span class="z-l-3 z-d-6">&#39;</span><span class="z-l-3 z-d-6">&#39;</span><span class="z-l-4 z-d-4">/&quot;,&quot;/g;s/^/&quot;/;s/$/&quot;/</span><span class="z-l-3 z-d-6">&#39;</span></span></code></pre>
                 </article>
