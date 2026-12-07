@@ -16,7 +16,13 @@ extra_themes = ["highlighting/vim.json", "highlighting/vim-dark.json"]
 
 [extra]
 email = "web@paulbeard.name"
+# The Signal username, and the link to it, which doesn't show the phone number.
+signal_username = "paulbeard.01"
+signal = "https://signal.me/#eu/C_7pNYEiJIsLmyXMffYOt6yAUqTHVfLinGLTobWH8IE87BLPaEFHDpFeDApXJy_J"
+# The WhatsApp username.
+whatsapp = "paulbeard0"
 github = "paulbearddotname"
+linkedin = "paulbearddotname"
 # The cloud services status page, linked at the top right.
 status = "status.paulbeard.cloud"
 
