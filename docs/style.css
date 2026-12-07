@@ -185,6 +185,16 @@ article > header nav a {
     font-weight: 600;
 }
 
+/* A website that is temporarily offline is greyed out, but still links to its address */
+article > header nav a.offline {
+    color: #444444;
+    background-color: #f0f0f0;
+}
+
+article > header nav a.offline:hover, article > header nav a.offline:focus-visible {
+    background-color: #e4e4e4;
+}
+
 pre {
     white-space: pre-wrap;
     font-family: monospace;
@@ -302,6 +312,15 @@ footer {
 
     .contact a:hover, .contact a:focus-visible, article > header nav a:hover, article > header nav a:focus-visible {
         background-color: #4a4a4a;
+    }
+
+    article > header nav a.offline {
+        color: #c4c4c4;
+        background-color: #2a2a2a;
+    }
+
+    article > header nav a.offline:hover, article > header nav a.offline:focus-visible {
+        background-color: #333333;
     }
 
     pre {
