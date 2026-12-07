@@ -1,6 +1,9 @@
 +++
 title = "GoPro Media Library CLI"
 render = false
+
+[extra]
+source = "https://github.com/paulbearddotname/gpmlcli"
 +++
 
 <p>gpmlcli is a tool for uploading, and downloading GoPro videos to, and from the GoPro Media Library.</p>
@@ -55,7 +58,3 @@ Examples:
     gpmlcli download         GH011234.MP4
 </samp></pre>
 </details>
-
-<p>
-    <a href="https://github.com/paulbearddotname/gpmlcli">Source on GitHub</a>
-</p>

@@ -3,6 +3,8 @@ title = "Calculator games"
 render = false
 
 [extra]
+source = "https://github.com/paulbearddotname/basicgames"
+website = "projects/basicgames/emulator/index.html"
 screenshot_folder = ""
 screenshots = [
     { file = "mines1.gif", alt = "Minesweeper version 1 title screen, with Exit, Help and Play options.", name = "Mines V1", href = "emulator/index.html#mines1" },
@@ -15,9 +17,3 @@ screenshots = [
 <p>Minesweeper and Snake games, written in Casio BASIC for the Casio fx-9750G PLUS calculator.</p>
 
 <p>Pick a game to play it in a browser, in an emulator with an on-screen keypad and keyboard support.</p>
-
-<figure data-screenshots></figure>
-
-<p>
-    <a href="https://github.com/paulbearddotname/basicgames">Source on GitHub</a>
-</p>

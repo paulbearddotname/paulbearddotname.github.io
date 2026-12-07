@@ -1,6 +1,9 @@
 +++
 title = "lnbackup"
 render = false
+
+[extra]
+source = "https://github.com/paulbearddotname/lnbackup"
 +++
 
 <p>lnbackup is a backup program capable of creating backup directories that mirror the source without duplicating unmodified files.</p>
@@ -34,7 +37,3 @@ Options:
  DEST            destination directory
 </samp></pre>
 </details>
-
-<p>
-    <a href="https://github.com/paulbearddotname/lnbackup">Source on GitHub</a>
-</p>
