@@ -17,6 +17,8 @@ extra_themes = ["highlighting/vim.json", "highlighting/vim-dark.json"]
 [extra]
 email = "web@paulbeard.name"
 github = "paulbearddotname"
+# The cloud services status page, linked at the top right.
+status = "status.paulbeard.cloud"
 
 # The sections of the page, in order, after the introduction in content/_index.md.
 # Each project is content/projects/<name>/index.md.
