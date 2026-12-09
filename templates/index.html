@@ -29,7 +29,7 @@
 
             <section>
 {%- if section.title %}
-                <h2 id="{{ section.title | slugify }}">{{ section.title }}</h2>
+                <h2><a id="{{ section.title | slugify }}" href="#{{ section.title | slugify }}">{{ section.title }}</a></h2>
 {%- endif %}
 {%- for name in section.projects %}
 {%- set project = get_page(path="projects/" ~ name ~ "/index.md") %}
@@ -39,9 +39,9 @@
 {%- if project.title %}
                     <header>
                         <h3><a id="{{ name }}" href="#{{ name }}">{{ project.title }}</a></h3>
+{#- The project's source and website, with the icons and colours of the calculator games' emulator. #}
 {%- if project.extra.source or project.extra.website %}
 
-{#- The project's source and website, with the icons and colours of the calculator games' emulator. #}
                         <nav aria-label="{{ project.title }} links">
                             <ul>
 {%- if project.extra.source %}
@@ -62,15 +62,28 @@
 {%- set_global html = load_data(path="content/" ~ project.relative_path, format="plain") | split(pat="+++
 ") | last | trim %}
 {#- Replace each <pre data-file="<file>"></pre> with the file next to the page, highlighted, leaving out its first skip_lines lines. #}
+{#- A block with lines = [first, last] shows only those lines, counted from 1, and replaces <pre data-file="<file>" data-lines="<first>-<last>"></pre>, so that one file can be shown in parts. #}
 {%- for block in project.extra.code | default(value=[]) %}
+{%- if block.lines %}
+{%- set placeholder = '<pre data-file="' ~ block.file ~ '" data-lines="' ~ block.lines[0] ~ '-' ~ block.lines[1] ~ '"></pre>' %}
+{%- else %}
 {%- set placeholder = '<pre data-file="' ~ block.file ~ '"></pre>' %}
+{%- endif %}
 {%- if placeholder not in html %}
 {{- throw(message=project.relative_path ~ " lists " ~ block.file ~ " in code, but has no " ~ placeholder) }}
 {%- endif %}
 {%- set lines = load_data(path="content/" ~ project.colocated_path ~ block.file, format="plain") | split(pat="
 ") %}
+{%- if block.lines %}
+{%- set first = block.lines[0] - 1 %}
+{%- set last = block.lines[1] %}
+{%- set code = lines[first:last] | join(sep="
+") ~ "
+" %}
+{%- else %}
 {%- set code = lines[block.skip_lines | default(value=0):] | join(sep="
 ") %}
+{%- endif %}
 {%- set fence = "```" ~ block.language ~ "
 " ~ code ~ "```" %}
 {%- set_global html = html | replace(from=placeholder, to=fence | markdown | trim) %}

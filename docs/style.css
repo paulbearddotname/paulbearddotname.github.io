@@ -41,11 +41,12 @@ h3 {
     margin-block: 2rem 0.5rem;
 }
 
+/* Links are black and grey, as in the calculator games' emulator, and as GitHub's logo guidelines ask of its logo */
 a, summary {
     padding: 0.125rem 0.5rem;
     border-radius: 4px;
-    color: #9a0606;
-    background-color: #faf4f4;
+    color: #000000;
+    background-color: #e4e4e4;
 }
 
 a {
@@ -63,7 +64,7 @@ details[open] summary {
 }
 
 a:hover, a:focus-visible, summary:hover, summary:focus-visible {
-    background-color: #f5e8e8;
+    background-color: #d4d4d4;
 }
 
 a:focus-visible, summary:focus-visible {
@@ -118,21 +119,16 @@ a:focus-visible, summary:focus-visible {
 .contents p {
     margin-block: 0 0.25rem;
     font-size: 0.75rem;
-    color: #4a4a4a;
+    color: #444444;
 }
 
-/* The contents have the colours of the calculator games' emulator, as the links at the top do */
+/* The contents are on a grey panel, so their links show a background only on hover */
 .contents a {
     margin-inline: -0.5rem;
-    color: #000000;
     background-color: transparent;
 }
 
-.contents a:hover, .contents a:focus-visible {
-    background-color: #d4d4d4;
-}
-
-h3 a, h3 a:hover, h3 a:focus-visible {
+h2 a, h2 a:hover, h2 a:focus-visible, h3 a, h3 a:hover, h3 a:focus-visible {
     display: inline;
     padding: 0;
     color: inherit;
@@ -160,16 +156,6 @@ article > header ul {
     list-style: none;
 }
 
-/* The links have the colours and icons of the calculator games' emulator, black or white, as GitHub's logo guidelines ask of its logo */
-.contact a, article > header nav a {
-    color: #000000;
-    background-color: #e4e4e4;
-}
-
-.contact a:hover, .contact a:focus-visible, article > header nav a:hover, article > header nav a:focus-visible {
-    background-color: #d4d4d4;
-}
-
 .contact svg, article > header svg {
     flex: none;
     width: 1rem;
@@ -178,14 +164,26 @@ article > header ul {
 
 article > header nav a {
     display: flex;
+    justify-content: center;
     align-items: center;
     gap: 0.375rem;
     box-sizing: border-box;
+    min-width: 2.25rem;
     min-height: 2.25rem;
     padding-block: 0;
     padding-inline: 0.5rem;
     font-size: 0.875rem;
     font-weight: 600;
+}
+
+/* On a narrow screen, as in the emulator, the links show their icons only; their names stay for screen readers */
+article > header .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 /* A website that is temporarily offline is greyed out, but still links to its address */
@@ -215,12 +213,125 @@ pre {
 }
 
 .prompt {
-    color: #af5f00;
+    color: #7a4100;
     user-select: none;
 }
 
 figure {
     margin-inline: 0;
+}
+
+/* A Bash one-liner run in a Mac's Terminal window, 80 columns wide, with a title bar and its red, yellow and green buttons */
+.terminal {
+    width: fit-content;
+    max-width: 100%;
+    margin-block: 0 1rem;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px #c8c8c8, 0 0.25rem 1rem #bbbbbb;
+}
+
+.terminal figcaption {
+    position: relative;
+    padding: 0.25rem 4.5rem;
+    overflow: hidden;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #404040;
+    background-color: #e8e8e8;
+}
+
+.terminal figcaption::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0.75rem;
+    top: 50%;
+    translate: 0 -50%;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background-color: #ff5f57;
+    box-shadow: 1.25rem 0 #febc2e, 2.5rem 0 #28c840;
+}
+
+/* 24 rows of 80 columns; on a narrow screen, the rows scroll sideways rather than wrap, as in Terminal */
+.terminal pre {
+    box-sizing: border-box;
+    width: calc(80ch + 1.5rem);
+    max-width: 100%;
+    min-height: calc(24lh + 1.5rem);
+    margin: 0;
+    overflow-x: auto;
+    white-space: pre;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.8125rem;
+    border-radius: 0;
+    background-color: #ffffff;
+}
+
+.terminal kbd {
+    display: inline-block;
+    vertical-align: top;
+    width: calc(var(--chars) * 1ch);
+    overflow: hidden;
+    font: inherit;
+}
+
+/* Terminal's block cursor. Only the last one stays; the others show while their command is typed */
+.terminal .cursor {
+    display: inline-block;
+    vertical-align: top;
+    width: 1ch;
+    height: 1lh;
+    background-color: currentColor;
+    opacity: 0;
+}
+
+.terminal .cursor:last-child {
+    opacity: 0.6;
+}
+
+/* Each command's length, when it starts being typed, when Return is pressed, and when its output appears, counted from opening the details */
+.find-large samp > kbd {
+    --chars: 59;
+    --start: 0.6s;
+}
+
+.find-large samp > .cursor {
+    --until: 3.9s;
+}
+
+.find-large samp > .output {
+    --at: 5.9s;
+}
+
+.tsv-to-csv samp > kbd {
+    --chars: 15;
+    --start: 0.6s;
+}
+
+.tsv-to-csv samp > .cursor {
+    --until: 1.7s;
+}
+
+.tsv-to-csv samp > .output {
+    --at: 1.9s;
+}
+
+.tsv-to-csv .output > kbd {
+    --chars: 57;
+    --start: 2.9s;
+}
+
+.tsv-to-csv .output > .cursor {
+    --until: 6.1s;
+}
+
+.tsv-to-csv .output > .output {
+    --at: 6.3s;
 }
 
 img {
@@ -260,20 +371,61 @@ footer {
     color: #555555;
 }
 
-/* On a narrow screen, as in the emulator, the links show their icons only; their names stay for screen readers */
-@media screen and (max-width: 40rem) {
-    article > header nav a {
-        justify-content: center;
-        min-width: 2.25rem;
+/* On a wider screen, the links show their names next to their icons */
+@media (width >= 48rem) {
+    article > header .label {
+        position: static;
+        width: auto;
+        height: auto;
+        clip-path: none;
+    }
+}
+
+/* The terminal plays when its details are opened, and again each time they are reopened. Without motion, and in print, it shows how it ends */
+@media screen and (prefers-reduced-motion: no-preference) {
+    /* Closed details only skip drawing their content, which would let the animation run on unseen; taking it out restarts it */
+    details:not([open]):has(.terminal)::details-content {
+        display: none;
     }
 
-    article > header .label {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
+    details[open] .terminal kbd {
+        animation: type calc(var(--chars) * 50ms) steps(var(--chars)) var(--start) both;
+    }
+
+    details[open] .terminal .output {
+        animation: appear 0s var(--at) both;
+    }
+
+    details[open] .terminal .cursor {
+        animation: show var(--until);
+    }
+
+    details[open] .terminal .cursor:last-child {
+        animation: blink 1s step-end infinite;
+    }
+
+    @keyframes type {
+        from {
+            width: 0;
+        }
+    }
+
+    @keyframes appear {
+        from {
+            visibility: hidden;
+        }
+    }
+
+    @keyframes show {
+        from, to {
+            opacity: 0.6;
+        }
+    }
+
+    @keyframes blink {
+        50% {
+            opacity: 0;
+        }
     }
 }
 
@@ -284,12 +436,12 @@ footer {
     }
 
     a, summary {
-        color: #ffa8a8;
-        background-color: #2e2020;
+        color: #ffffff;
+        background-color: #3a3a3a;
     }
 
     a:hover, a:focus-visible, summary:hover, summary:focus-visible {
-        background-color: #3d2828;
+        background-color: #4a4a4a;
     }
 
     .contents > ul {
@@ -297,24 +449,7 @@ footer {
     }
 
     .contents p {
-        color: #b8b8b8;
-    }
-
-    .contents a {
-        color: #ffffff;
-    }
-
-    .contents a:hover, .contents a:focus-visible {
-        background-color: #4a4a4a;
-    }
-
-    .contact a, article > header nav a {
-        color: #ffffff;
-        background-color: #3a3a3a;
-    }
-
-    .contact a:hover, .contact a:focus-visible, article > header nav a:hover, article > header nav a:focus-visible {
-        background-color: #4a4a4a;
+        color: #d0d0d0;
     }
 
     article > header nav a.offline {
@@ -333,6 +468,19 @@ footer {
 
     .prompt {
         color: #ffff60;
+    }
+
+    .terminal {
+        box-shadow: 0 0 0 1px #4a4a4a, 0 0.25rem 1rem #000000;
+    }
+
+    .terminal figcaption {
+        color: #dddddd;
+        background-color: #383838;
+    }
+
+    .terminal pre {
+        background-color: #1e1e1e;
     }
 
     footer {
@@ -355,6 +503,13 @@ footer {
         padding: 0;
         color: inherit;
         background-color: transparent;
+    }
+
+    article > header .label {
+        position: static;
+        width: auto;
+        height: auto;
+        clip-path: none;
     }
 
     main a[href^="http"]::after {
