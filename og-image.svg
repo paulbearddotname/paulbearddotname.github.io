@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+    <title>The letter P in white on a red square, beside the words Paul's website.</title>
+    <rect width="1200" height="630" fill="#1c1c1c"/>
+    <rect x="80" y="195" width="240" height="240" rx="45" fill="#9a0606"/>
+    <text x="200" y="375" font-family="sans-serif" font-size="165" font-weight="bold" fill="#ffffff" text-anchor="middle">P</text>
+    <g font-family="sans-serif">
+        <text x="380" y="310" font-size="84" font-weight="bold" fill="#f2f2f2">Paul's website</text>
+        <text x="380" y="380" font-size="34" fill="#f2f2f2">Tools for skydivers and the command line</text>
+    </g>
+</svg>

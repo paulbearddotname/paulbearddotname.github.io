@@ -2,8 +2,12 @@
 
 {#- GitHub Pages shows this page at any address, so load its files from the site root. #}
 {% block base %}
+
         <base href="/">
 {%- endblock base %}
+
+{#- With the base above, a link to #main would go to the home page, so leave it out. #}
+{% block skip %}{% endblock skip %}
 
 {% block title %}Page not found &middot; {{ config.title }}{% endblock title %}
 
@@ -13,6 +17,6 @@
 
                 <p>There's nothing at this address.</p>
 
-                <p><a href="/">Go to the home page</a></p>
+                <p class="actions"><a href="/">Go to the home page</a></p>
             </article>
 {%- endblock main %}
