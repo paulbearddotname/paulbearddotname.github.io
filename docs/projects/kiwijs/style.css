@@ -1,0 +1,303 @@
+/* The guide's ordinary theme, which follows the HTML and CSS Style Guide. Its 1990s desktop theme is desktop.css */
+
+:root {
+    color-scheme: light dark;
+    --background: #ffffff;
+    --text: #1c1c1c;
+    --panel: #f3f3f3;
+    --track: #e4e4e4;
+    --chosen: #ffffff;
+    --hover: #d4d4d4;
+    --code-background: #f6f6f6;
+}
+
+body {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem 1rem 8rem;
+    overflow-x: clip;
+    background: var(--background);
+    color: var(--text);
+    font-family: sans-serif;
+    line-height: 1.5;
+}
+
+h1 {
+    margin-block: 0;
+    font-size: 2rem;
+    line-height: 1.25;
+}
+
+h2 {
+    margin-block: 3rem 0;
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+/* Links and buttons are plain until they're pointed at, and all the same height */
+a,
+button {
+    box-sizing: border-box;
+    min-height: 1.75rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 4px;
+    color: var(--text);
+}
+
+a {
+    display: inline-block;
+    text-decoration: none;
+}
+
+button {
+    border: 0;
+    background: none;
+    font: inherit;
+    white-space: nowrap;
+}
+
+a:hover,
+button:hover {
+    background: var(--track);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
+
+h2 a {
+    display: inline;
+    padding: 0;
+}
+
+h2 a:hover {
+    background: none;
+}
+
+/* A link among other words, or in code */
+p > a,
+pre a {
+    display: inline;
+    margin-inline: -0.25rem;
+    padding: 0 0.25rem;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-inline: -0.5rem;
+}
+
+.choice {
+    display: flex;
+    width: fit-content;
+    padding: 0.125rem;
+    border-radius: 4px;
+    background: var(--track);
+}
+
+.choice button:hover {
+    background: var(--hover);
+}
+
+.choice button[aria-pressed="true"] {
+    background: var(--chosen);
+    -webkit-text-stroke: 0.03em currentColor;
+}
+
+.contents ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    margin-block: 1rem 0;
+    padding: 0.75rem;
+    border-radius: 4px;
+    background: var(--track);
+    list-style: none;
+}
+
+.contents a {
+    margin-inline: -0.5rem;
+}
+
+.contents a:hover {
+    background: var(--hover);
+}
+
+pre {
+    padding: 0.75rem;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+    background: var(--code-background);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    white-space: pre-wrap;
+}
+
+:not(pre) > code {
+    font-family: monospace, monospace;
+    font-size: 0.875em;
+}
+
+/* A table is as wide as its columns need, up to the window's width, centred on the text */
+.table {
+    box-sizing: border-box;
+    position: relative;
+    inset-inline-start: 50%;
+    width: max-content;
+    min-width: 100%;
+    max-width: calc(100vw - 2rem);
+    overflow-x: auto;
+    border-radius: 4px;
+    background: var(--panel);
+    transform: translateX(-50%);
+}
+
+table {
+    min-width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 0.25rem 0.5rem;
+    text-align: start;
+    vertical-align: top;
+}
+
+td {
+    max-width: 40rem;
+}
+
+th:first-child,
+td:first-child {
+    padding-inline-start: 0.75rem;
+}
+
+th:last-child,
+td:last-child {
+    padding-inline-end: 0.75rem;
+}
+
+tbody tr:nth-child(odd) {
+    background: var(--track);
+}
+
+td code {
+    white-space: nowrap;
+}
+
+/* The desktop theme's menu and clock */
+footer {
+    display: none;
+}
+
+/* As tall as a line, so that its row is no taller than the rest */
+td button {
+    min-height: 0;
+    margin-block: 0.0625rem;
+    margin-inline-start: -0.375rem;
+    padding: 0.0625rem 0.375rem;
+    line-height: 1.25rem;
+    vertical-align: top;
+}
+
+td button:hover {
+    background: var(--hover);
+}
+
+/* On a screen too narrow for a table, each row is a panel */
+@media screen and (width < 40rem) {
+    table,
+    tbody,
+    tr,
+    td {
+        display: block;
+    }
+
+    thead {
+        position: absolute;
+        clip-path: inset(50%);
+    }
+
+    tr {
+        padding-block: 0.5rem;
+    }
+
+    td,
+    td:last-child {
+        padding: 0.0625rem 0.75rem;
+    }
+
+    td code {
+        white-space: normal;
+    }
+
+    /* Only the animals have a third of four columns, their default */
+    td:nth-child(3):not(:last-child)::before {
+        content: "Default: ";
+    }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+    :root {
+        --background: #1c1c1c;
+        --text: #f2f2f2;
+        --panel: #2a2a2a;
+        --track: #383838;
+        --chosen: #525252;
+        --hover: #464646;
+        --code-background: #262626;
+    }
+}
+
+/* Windows' contrast themes take fills away, so what's filled gets a line */
+@media (forced-colors: active) {
+    .choice button[aria-pressed="true"],
+    .contents ul,
+    .table,
+    pre {
+        border: 1px solid;
+    }
+}
+
+@media print {
+    body {
+        max-width: none;
+        padding: 0;
+    }
+
+    a,
+    button {
+        min-height: 0;
+        padding: 0;
+    }
+
+    .actions,
+    .choice,
+    .contents {
+        display: none;
+    }
+
+    main a[href^="http"]::after {
+        content: " (" attr(href) ")";
+    }
+
+    .table,
+    tbody tr:nth-child(odd) {
+        background: none;
+    }
+
+    .table {
+        max-width: 100%;
+    }
+
+    tbody tr {
+        border-block-start: 1px solid #767676;
+    }
+}

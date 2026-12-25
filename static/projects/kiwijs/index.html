@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Put kiwi, kea, and other animals on any web page, with one line of HTML.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kiwi JS">
+    <meta property="og:title" content="Kiwi JS">
+    <meta property="og:description" content="Put kiwi, kea, and other animals on any web page, with one line of HTML.">
+    <title>Kiwi JS</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="desktop.css" media="not all">
+    <script src="theme.js"></script>
+    <script src="kiwi.js" data-ledges="html:not(.desktop) :is(h1, h2, button, table, pre), .desktop main > section, .desktop footer" defer></script>
+    <script src="page.js" defer></script>
+</head>
+<body>
+    <main>
+        <section>
+            <h1>Kiwi JS</h1>
+
+            <p>Kiwi JS puts kiwi, kea, and other animals on any web page.</p>
+
+            <p>
+                Give them a moment, and they walk, fly, or drop in.
+                A few stay at a time, and when one leaves, another takes its place.
+                They stand on the bottom of the window, and on the page itself.
+                It's a tribute to the desktop sheep of the 1990s.
+            </p>
+
+            <p class="actions">
+                <button type="button" data-pause>Pause</button>
+            </p>
+
+            <p class="choice" role="group" aria-label="Theme">
+                <button type="button" data-theme="" aria-pressed="true">Ordinary page</button>
+
+                <button type="button" data-theme="1990s" aria-pressed="false">1990s desktop</button>
+            </p>
+
+            <p class="choice" role="group" aria-label="Drawing style">
+                <button type="button" data-drawing="flat" aria-pressed="true">Flat colours</button>
+
+                <button type="button" data-drawing="detailed" aria-pressed="false">Fur and feathers</button>
+            </p>
+
+            <nav class="contents" aria-label="Contents">
+                <ul>
+                    <li><a href="#install">Install</a></li>
+
+                    <li><a href="#play">Play with them</a></li>
+
+                    <li><a href="#animals">Animals</a></li>
+
+                    <li><a href="#surprises">Surprises</a></li>
+
+                    <li><a href="#options">Options</a></li>
+
+                    <li><a href="#scripts">Control them from a script</a></li>
+
+                    <li><a href="#manners">Good manners</a></li>
+
+                    <li><a href="#limitations">Limitations</a></li>
+
+                    <li><a href="#test">Test</a></li>
+                </ul>
+            </nav>
+        </section>
+
+        <section>
+            <h2><a id="website" href="#website">Website</a></h2>
+
+            <p><a href="https://paulbeard.name">Paul Beard's website</a></p>
+        </section>
+
+        <section>
+            <h2><a id="requirements" href="#requirements">Requirements</a></h2>
+
+            <p>
+                A browser from 2023 or later: Chrome or Edge 99, Firefox 112, or Safari 16.4.
+                It has been tested in Chromium, which Chrome and Edge are built on, Firefox, and WebKit, which Safari is built on.
+            </p>
+        </section>
+
+        <section>
+            <h2><a id="install" href="#install">Install</a></h2>
+
+            <p>Copy <a href="kiwi.js"><code>kiwi.js</code></a> to your site, and add one line to your page:</p>
+
+<pre><code>&lt;script src="<a href="kiwi.js">kiwi.js</a>" defer&gt;&lt;/script&gt;</code></pre>
+
+            <p>That's all. There's nothing to build, and it loads no other files.</p>
+        </section>
+
+        <section>
+            <h2><a id="play" href="#play">Play with them</a></h2>
+
+            <ul>
+                <li>Drag one to pick it up, and let go to throw it.</li>
+
+                <li>Click one to say hello.</li>
+
+                <li>Point at one to see its name and temperament.</li>
+
+                <li>Double-click one to send it away.</li>
+
+                <li>Scroll, and they ride along with what they're standing on.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><a id="animals" href="#animals">Animals</a></h2>
+
+            <p>
+                Choose one to add it.
+                The default is how many of each can be there at once.
+                A kind with 0 comes only if you add it, or set its attribute.
+            </p>
+
+            <section class="table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Animal</th>
+                            <th scope="col">Attribute</th>
+                            <th scope="col">Default</th>
+                            <th scope="col">What it's like</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><button type="button" data-add="kiwi">Add a kiwi</button></td>
+                            <td><code>data-kiwi</code></td>
+                            <td>1</td>
+                            <td>Probes for worms, lays an egg about a fifth of its own weight, and sometimes finds a balloon. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-add="kea">Add a kea</button></td>
+                            <td><code>data-kea</code></td>
+                            <td>1</td>
+                            <td>Takes your page apart, wakes sleepers, fixes things with number 8 wire, and cheats in elections. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-add="pukeko">Add a p&umacr;keko</button></td>
+                            <td><code>data-pukeko</code></td>
+                            <td>1</td>
+                            <td>Eats with one foot, as a parrot does, and runs off with a jandal. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-add="kakapo">Add a k&amacr;k&amacr;p&omacr;</button></td>
+                            <td><code>data-kakapo</code></td>
+                            <td>1</td>
+                            <td>Booms, freezes when startled, and flaps on its way down, as it can't fly. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-add="penguin">Add a penguin</button></td>
+                            <td><code>data-penguin</code></td>
+                            <td>1</td>
+                            <td>Slides on its belly, trumpets, and pushes others off ledges. Little blue, yellow-eyed, or Fiordland crested. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-add="takahe">Add a takah&emacr;</button></td>
+                            <td><code>data-takahe</code></td>
+                            <td>1</td>
+                            <td>Isn't a p&umacr;keko, and is tired of being asked. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-add="moa">Add a moa</button></td>
+                            <td><code>data-moa</code></td>
+                            <td>0</td>
+                            <td>Stomps, and everyone nearby leaves the ground. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-add="eagle">Add a Haast's eagle</button></td>
+                            <td><code>data-eagle</code></td>
+                            <td>0</td>
+                            <td>Picks up other animals, and puts them down somewhere else. Moa kick it. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-add="sheep">Add a sheep</button></td>
+                            <td><code>data-sheep</code></td>
+                            <td>0</td>
+                            <td>Grazes, rolls over, charges at others, and gives kea a ride. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-add="cow">Add a cow</button></td>
+                            <td><code>data-cow</code></td>
+                            <td>0</td>
+                            <td>Chews, stares, and chews some more. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-add="cat">Add a cat</button></td>
+                            <td><code>data-cat</code></td>
+                            <td>0</td>
+                            <td>Pounces on your pointer, grooms, and may ignore your click. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-add="dog">Add a dog</button></td>
+                            <td><code>data-dog</code></td>
+                            <td>0</td>
+                            <td>Herds, digs, chases its tail, and comes to your pointer. <strong role="status"></strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <p>
+                Each one is sleepy, lively, friendly, chatty, grumpy, hungry, or cheeky, which changes what it does.
+                Together, they dance, race, chat, apologise, copy each other, tug tails, and argue over who has the last biscuit.
+            </p>
+        </section>
+
+        <section>
+            <h2><a id="surprises" href="#surprises">Surprises</a></h2>
+
+            <p>
+                Choose one to make it happen now.
+                One also turns up by itself every minute or so, unless it's off by default, or you turn it off.
+            </p>
+
+            <section class="table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Surprise</th>
+                            <th scope="col">Attribute</th>
+                            <th scope="col">Default</th>
+                            <th scope="col">What happens</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><button type="button" data-happen="skydiver">Send a skydiver</button></td>
+                            <td><code>data-skydiver</code></td>
+                            <td>off</td>
+                            <td>Some freefall with a somersault, a few turns under a red parachute, then a swoop along the ground. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-happen="flyer">Send a speed flyer</button></td>
+                            <td><code>data-flyer</code></td>
+                            <td>off</td>
+                            <td>Skims the ground under a small wing, then rolls. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-happen="wire">Fetch number 8 wire</button></td>
+                            <td><code>data-wire</code></td>
+                            <td>on</td>
+                            <td>A kea fixes your page. It holds, for a while. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-happen="jandal" data-otherwise="It takes two animals standing in the same place. Add some more, or try again in a minute.">Lose a jandal</button></td>
+                            <td><code>data-jandal</code></td>
+                            <td>on</td>
+                            <td>Somebody hops about looking for it. It's usually the kea. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-happen="muster" data-otherwise="Something else is going on. Try again in a minute.">Muster some sheep</button></td>
+                            <td><code>data-muster</code></td>
+                            <td>off</td>
+                            <td>A dog brings a mob across the page, and one always goes the wrong way. They don't stay. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-happen="cones" data-otherwise="Something else is going on. Try again in a minute.">Put out road cones</button></td>
+                            <td><code>data-cones</code></td>
+                            <td>off</td>
+                            <td>They multiply along the bottom of the window, and nobody is working. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-happen="magpie">Release a magpie</button></td>
+                            <td><code>data-magpie</code></td>
+                            <td>on</td>
+                            <td>It's spring, and it swoops everyone. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-happen="vote" data-otherwise="It takes two birds standing in the same place. Add some more, or try again in a minute.">Hold an election</button></td>
+                            <td><code>data-vote</code></td>
+                            <td>on</td>
+                            <td>Bird of the Year, with signs, campaigning, and more votes than voters. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-happen="fantail">Send a p&imacr;wakawaka</button></td>
+                            <td><code>data-fantail</code></td>
+                            <td>on</td>
+                            <td>A fantail follows whoever's walking. <strong role="status"></strong></td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" data-happen="butterfly">Release a butterfly</button></td>
+                            <td><code>data-butterfly</code></td>
+                            <td>on</td>
+                            <td>It lands on somebody's head. <strong role="status"></strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </section>
+
+        <section>
+            <h2><a id="options" href="#options">Options</a></h2>
+
+            <p>Set these on the script element:</p>
+
+<pre><code>&lt;script src="<a href="kiwi.js">kiwi.js</a>" data-most="6" data-sheep="2" data-speech="on" data-magpie="off" defer&gt;&lt;/script&gt;</code></pre>
+
+            <section class="table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Attribute</th>
+                            <th scope="col">What it does</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>data-most</code></td>
+                            <td>How many animals at once, from 0 to 20. 4 by default, and fewer in a narrow window. With 0, nobody comes or goes by themselves.</td>
+                        </tr>
+                        <tr>
+                            <td><code>data-kiwi</code>, and so on</td>
+                            <td>How many of that kind at once, from 0 to 10. The table of animals shows each one's default. Use 0 to leave a kind out.</td>
+                        </tr>
+                        <tr>
+                            <td><code>data-style="detailed"</code></td>
+                            <td>Draws them with fur, feathers, and light. By default, they're in flat colours.</td>
+                        </tr>
+                        <tr>
+                            <td><code>data-scale</code></td>
+                            <td>How big they are, from 1 to 6. 2 by default.</td>
+                        </tr>
+                        <tr>
+                            <td><code>data-ledges</code></td>
+                            <td>A CSS selector for what they can stand on, in place of the usual elements, such as headings, buttons, images, tables, and code.</td>
+                        </tr>
+                        <tr>
+                            <td><code>data-mischief="off"</code></td>
+                            <td>Stops the animals from rattling what they stand on. Either way, nothing on the page stays moved.</td>
+                        </tr>
+                        <tr>
+                            <td><code>data-speech="on"</code></td>
+                            <td>Gives the animals speech bubbles. They're off by default.</td>
+                        </tr>
+                        <tr>
+                            <td><code>data-events="off"</code></td>
+                            <td>Stops all the surprises, unless your own script asks for one.</td>
+                        </tr>
+                        <tr>
+                            <td><code>data-skydiver="on"</code>, and so on</td>
+                            <td>Lets that surprise happen by itself, and <code>"off"</code> stops it. The table of surprises shows each one's default.</td>
+                        </tr>
+                        <tr>
+                            <td><code>data-autostart="off"</code></td>
+                            <td>Waits for your own script to start them.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <p>To let them stand on one more element, give it a <code>data-ledge</code> attribute.</p>
+        </section>
+
+        <section>
+            <h2><a id="scripts" href="#scripts">Control them from a script</a></h2>
+
+<pre><code>KiwiJS.start({ most: 6, sheep: 2, kea: 0, speech: true, magpie: false });
+KiwiJS.add("penguin");
+KiwiJS.happen("skydiver");</code></pre>
+
+            <section class="table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Call</th>
+                            <th scope="col">What it does</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>KiwiJS.start(options)</code></td>
+                            <td>Starts, or starts again. The options are the attributes without <code>data-</code>. Use <code>true</code> or <code>false</code> in place of <code>"on"</code> or <code>"off"</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><code>KiwiJS.stop()</code></td>
+                            <td>Takes everything away.</td>
+                        </tr>
+                        <tr>
+                            <td><code>KiwiJS.pause()</code>, <code>KiwiJS.resume()</code></td>
+                            <td>Stops everyone where they are, and carries on. <code>KiwiJS.paused</code> says which.</td>
+                        </tr>
+                        <tr>
+                            <td><code>KiwiJS.style = "detailed"</code></td>
+                            <td>Changes how they're drawn, and everyone stays where they are. Use <code>"flat"</code> to change back. <code>KiwiJS.style</code> says which.</td>
+                        </tr>
+                        <tr>
+                            <td><code>KiwiJS.add(kind)</code></td>
+                            <td>Drops an animal in from the top. Returns <code>false</code> if there are already 40.</td>
+                        </tr>
+                        <tr>
+                            <td><code>KiwiJS.happen(name)</code></td>
+                            <td>Makes a surprise happen now. Returns <code>false</code> if it can't, such as an election with no birds.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </section>
+
+        <section>
+            <h2><a id="manners" href="#manners">Good manners</a></h2>
+
+            <ul>
+                <li>Clicks pass through to the page, except on an animal.</li>
+
+                <li>Screen readers and printers skip them.</li>
+
+                <li>For people who ask their device for less motion, they sleep at the bottom of the window.</li>
+
+                <li>They make no network requests, and store nothing.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><a id="files" href="#files">Files</a></h2>
+
+            <section class="table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">File</th>
+                            <th scope="col">What it's for</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>kiwi.js</code></td>
+                            <td>The whole project. This is the only file your site needs.</td>
+                        </tr>
+                        <tr>
+                            <td><code>index.html</code></td>
+                            <td>This page.</td>
+                        </tr>
+                        <tr>
+                            <td><code>style.css</code>, <code>desktop.css</code></td>
+                            <td>Its themes: an ordinary page, and a 1990s desktop.</td>
+                        </tr>
+                        <tr>
+                            <td><code>theme.js</code></td>
+                            <td>Changes the theme.</td>
+                        </tr>
+                        <tr>
+                            <td><code>page.js</code></td>
+                            <td>This page's buttons, and the desktop's windows and clock.</td>
+                        </tr>
+                        <tr>
+                            <td><code>lint</code>, <code>test</code>, <code>simulate.js</code></td>
+                            <td>The tests.</td>
+                        </tr>
+                        <tr>
+                            <td><code>favicon.svg</code></td>
+                            <td>The icon in the browser's tab.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </section>
+
+        <section>
+            <h2><a id="limitations" href="#limitations">Limitations</a></h2>
+
+            <ul>
+                <li>On a touch screen, there's no pointing, so names and temperaments don't show.</li>
+
+                <li>A page with a strict content security policy must allow scripts from where you put <code>kiwi.js</code>.</li>
+
+                <li>They stand on the first 400 elements that match <code>data-ledges</code>, and not inside frames.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><a id="changelog" href="#changelog">Changelog</a></h2>
+
+            <p>See <a href="CHANGELOG.md">CHANGELOG.md</a>.</p>
+        </section>
+
+        <section>
+            <h2><a id="security" href="#security">Security</a></h2>
+
+            <p>See <a href="SECURITY.md">SECURITY.md</a> to report a security problem.</p>
+        </section>
+
+        <section>
+            <h2><a id="test" href="#test">Test</a></h2>
+
+<pre><code>./test</code></pre>
+
+            <p>
+                The tests run <code>./lint</code>, then most of an hour of the animals' behaviour in a pretend page.
+                They take about a minute.
+                They need Node, and <code>shellcheck</code>.
+            </p>
+        </section>
+
+        <section>
+            <h2><a id="licence" href="#licence">Licence</a></h2>
+
+            <p>BSD 2-Clause licence. See <a href="LICENSE">LICENSE</a>.</p>
+        </section>
+    </main>
+
+    <footer>
+        <details>
+            <summary>Kiwi JS</summary>
+
+            <ul>
+                <li><a href="#install">Install</a></li>
+
+                <li><a href="#play">Play with them</a></li>
+
+                <li><a href="#animals">Animals</a></li>
+
+                <li><a href="#surprises">Surprises</a></li>
+
+                <li><a href="#options">Options</a></li>
+
+                <li><a href="#scripts">Control them from a script</a></li>
+
+                <li><a href="#manners">Good manners</a></li>
+
+                <li><a href="#limitations">Limitations</a></li>
+
+                <li><a href="#test">Test</a></li>
+
+                <li><button type="button" data-pause>Pause</button></li>
+
+                <li><button type="button" data-theme="">Ordinary page</button></li>
+            </ul>
+        </details>
+
+        <time></time>
+    </footer>
+</body>
+</html>

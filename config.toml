@@ -1,7 +1,7 @@
 base_url = "https://paulbeard.name"
 title = "Paul's website"
 author = "Paul Beard"
-description = "Paul Beard's projects: command-line tools for backups and GoPro videos, skydiving drop zone tools, Bash one-liners, and calculator games."
+description = "Paul Beard's projects: command-line tools for backups and GoPro videos, skydiving drop zone tools, Bash one-liners, calculator games, and animals for web pages."
 output_dir = "docs"
 generate_sitemap = false
 generate_robots_txt = false
@@ -42,4 +42,4 @@ projects = ["gpmlcli", "lnbackup"]
 
 [[extra.sections]]
 title = "Odds and ends"
-projects = ["bashoneliners", "basicgames"]
+projects = ["bashoneliners", "basicgames", "kiwijs"]
