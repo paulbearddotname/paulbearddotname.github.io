@@ -4,6 +4,10 @@ All notable changes to Kiwi JS are listed here, newest first.
 
 ## Unreleased
 
+### Added
+
+- The README and the guide show how to use `kiwi.js` from its full URL, without copying it.
+
 ## 1.1.0 - 2026-12-26
 
 ### Added
