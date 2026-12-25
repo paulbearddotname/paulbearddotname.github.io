@@ -33,7 +33,7 @@ It warns that each project page is an orphan, which is expected: the pages have 
 ## Files
 
 - `config.toml`: the site's title and author, its description for search engines and link previews, the email and GitHub account, and `sections`, the sections of the page, in order. Each section lists its projects. A section with a `title` gets a heading, and its projects are listed in the contents, which come before the first such section.
-- `templates/base.html`: what every page shares: the `<head>`, the link that skips to the main content, the header, and the footer.
+- `templates/base.html`: what every page shares: the `<head>`, the link that skips to the main content, the header, and the footer. The `<head>` loads Kiwi JS, from `static/projects/kiwijs/`, which puts the animals on the page, at half their usual size, with the skydiver and the speed flyer turned on.
 - `templates/index.html`: the home page. Inside `<main>`, it adds the introduction, then a `<section>` for each section, with an `<article>` for each project, holding the project's title as a heading, with its source and website links, the project's HTML with its code highlighted, then its screenshots, if any, in a `<figure>`, with their sizes read from the image files.
 - `templates/404.html`: the page GitHub Pages shows for an address that doesn't exist. GitHub Pages shows it at that address, so its `<base href="/">` makes it load its files from the site root, and it leaves out the skip link, which would go to the home page. Opened as a file, it shows unstyled.
 - `content/_index.md`: the introduction at the top of the home page, as HTML.
